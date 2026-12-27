@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nori — 插件优先的编码 Agent 运行时</title>
+<meta name="description" content="Nori 是插件优先的编码 Agent 运行时（Rust）：一个回合循环、一份可直接编辑的上下文文件、九个内置工具、可热加载插件，以及带依赖解析的插件包管理器。">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090909">
+<link rel="icon" type="image/png" href="nori.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Nori 首页">
+      <img src="nori.png" width="24" height="22" alt="">
+      <span>Nori</span>
+    </a>
+    <nav class="nav-links" aria-label="页面分区">
+      <a href="#what">定位</a>
+      <a href="#context">上下文</a>
+      <a href="#tools">工具</a>
+      <a href="#manager">Manager</a>
+      <a href="#plugins">插件</a>
+      <a href="#desktop">桌面版</a>
+      <a href="#start">上手</a>
+      <a href="#docs">文档</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-ext" href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener"><svg class="gh-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      <a class="pill pill-sm" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 首屏 ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-wrap">
+    <div class="hero-copy reveal">
+      <p class="eyebrow"><span class="dot dot-green" aria-hidden="true"></span>v0.3.0 · 插件优先的编码 Agent 运行时</p>
+      <h1>一个回合，<br>一份上下文。</h1>
+      <p class="hero-lead">一个回合循环、一份可直接编辑的上下文文件、九个内置工具、可热加载插件，以及带依赖解析的包管理器。</p>
+      <div class="hero-cta">
+        <a class="pill" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">下载</a>
+        <a class="pill-outline" href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener"><svg class="gh-ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        <a class="tlink" href="#interface">看它长什么样 <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="hero-meta">Rust · 五个 crate，两个应用 · 活动即会话 · 数据默认在 <code>~/.nori</code></p>
+    </div>
+
+    <figure class="shot shot-hero reveal">
+      <img src="assets/shots/activity-panel.png" width="2000" height="1250" alt="Nori 真实前端截图：活动侧栏展开，中间是会话与工作过程，顶栏显示 Manager 与指导项目。" decoding="async" fetchpriority="high">
+      <figcaption>界面截图取自 Nori 真实前端（<code>nori-ui</code>）：活动侧栏、会话与工作过程；画面数据为演示数据。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 两栏陈述 ============ -->
+<section class="section sec-duo" id="what">
+  <div class="wrap duo reveal">
+    <div class="duo-col">
+      <h2>薄到可以读完，<br>也改得动。</h2>
+      <p>nori-core 里只有一个回合循环、一份上下文文件、九个内置工具，以及让它们都能被替换的 trait。真正的能力，几乎全在插件里。</p>
+      <p>没有黑盒的会话状态，没有藏在别处的提示词。发给模型的条目，原样躺在会话目录的 <code>transcript.json</code> 里；插件、界面、模型三方改的是同一份数据。</p>
+    </div>
+    <div class="duo-col">
+      <h2>五个 crate，<br>两个应用。</h2>
+      <div class="facts">
+        <div class="fact"><span class="fnum">9</span><span class="flab">个内置工具，全部注册在最低优先级，可被同名插件整个换掉</span></div>
+        <div class="fact"><span class="fnum">11</span><span class="flab">种钩子事件，从 <code>session_created</code> 到 <code>turn_failed</code></span></div>
+        <div class="fact"><span class="fnum">6</span><span class="flab">个默认插件随桌面版分发：Manager、providers、Markdown、MCP、Search、changes</span></div>
+        <div class="fact"><span class="fnum">1.5<span class="unit">s</span></span><span class="flab">核心检查插件文件变化的间隔，链接的包改完保存就生效</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="footnote reveal">目前为 <strong>v0.3.0</strong> 正式版（取代 v0.3.0-pre.1 至 pre.7）：Manager 插件 0.2.2、Markdown 插件 0.2.1、changes 插件 0.1.0。除了 Markdown 是纯界面插件，其余默认插件都需要系统有 Python（≥ 3.9，推荐 3.11+）。</p>
+  </div>
+</section>
+
+<!-- ============ 架构 ============ -->
+<section class="section" id="architecture">
+  <div class="wrap reveal">
+    <p class="kicker">架构</p>
+    <h2 class="h-center">从界面到磁盘，<br>每一层都在本机。</h2>
+    <p class="lead-center">核心跑在本机的 Rust 进程里，界面既能在浏览器打开，也能放进 Electron 窗口。<br>两者之间是一条本地 HTTP + SSE 的边界。</p>
+
+    <div class="stack" aria-label="架构分层图">
+      <div class="layer layer-ui">
+        <div class="layer-head"><span class="ltag">界面</span><span class="lname">apps/nori-ui · apps/nori-desktop</span></div>
+        <div class="layer-body">
+          <div class="lbox"><strong>nori-ui</strong><span>对话、活动、插件、设置；路由、插槽、渲染器、热更新（React + Vite → <code>dist/</code>）</span></div>
+          <div class="lbox"><strong>nori-desktop</strong><span>Electron 外壳：自带 Chromium，无边框或原生红绿灯，拉起随包后端</span></div>
+        </div>
+      </div>
+      <div class="connector" aria-hidden="true"><span>本地 HTTP + SSE · <code>nori serve</code> 默认 127.0.0.1:8787，桌面版用随机空闲端口</span></div>
+      <div class="layer layer-bridge">
+        <div class="layer-head"><span class="ltag">桥接</span><span class="lname">crates/nori-bridge · crates/nori-cli</span></div>
+        <div class="layer-body">
+          <div class="lbox"><strong>nori-bridge</strong><span>本地 HTTP/SSE：会话、消息、上下文、用量、设置、插件管理、<code>POST /api/plugins/{id}/call</code></span></div>
+          <div class="lbox"><strong>nori-cli</strong><span><code>nori serve</code> 与 <code>nori pkg</code>，数据目录默认 <code>~/.nori</code></span></div>
+        </div>
+      </div>
+      <div class="connector" aria-hidden="true"><span>同一份磁盘数据 · 同时服务于应用内与终端</span></div>
+      <div class="layer layer-core">
+        <div class="layer-head"><span class="ltag">核心</span><span class="lname">crates/nori-core · crates/nori-pkg · crates/nori-plugin</span></div>
+        <div class="layer-body">
+          <div class="lbox"><strong>nori-core</strong><span>回合循环、上下文文件、九个内置工具、<code>OpenAiCompatible</code>、插件注册表与钩子、进程插件宿主</span></div>
+          <div class="lbox"><strong>nori-pkg</strong><span>包管理器：清单、源、依赖回溯、安装 / 更新 / 移除、变更检测</span></div>
+          <div class="lbox"><strong>nori-plugin</strong><span>Rust 进程插件 SDK：实现 <code>Plugin</code>，交给 <code>serve()</code></span></div>
+        </div>
+      </div>
+      <div class="connector" aria-hidden="true"><span>链接 / 安装 · 独立进程 · 每 1.5 秒同步磁盘</span></div>
+      <div class="layer layer-plug">
+        <div class="layer-head"><span class="ltag">插件</span><span class="lname">plugins/ · examples/</span></div>
+        <div class="layer-body">
+          <div class="lbox"><strong>六个可选插件</strong><span>manager · providers · search · mcp · changes · markdown/package，可独立链接与停用</span></div>
+          <div class="lbox"><strong>示例</strong><span>hello-ui（界面插件）· guard（Python 进程插件）· 一份可 <code>registry add</code> 的本地源</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="traits">
+      <h3 class="h-sub">能换掉的地方。</h3>
+      <div class="tgrid">
+        <div class="trow"><code>Model</code><span>模型或供应商 — <code>OpenAiCompatible</code>、<code>UnavailableModel</code></span></div>
+        <div class="trow"><code>ContextStore</code><span>上下文存在哪 — <code>FileContextStore</code></span></div>
+        <div class="trow"><code>SessionStore</code><span>会话元数据 — <code>JsonSessionStore</code></span></div>
+        <div class="trow"><code>PromptBuilder</code><span>系统提示词 — <code>DefaultPrompt</code></span></div>
+        <div class="trow"><code>Tool</code><span>工具 — <code>bash</code>、<code>read</code>、<code>write</code>、<code>edit</code>、<code>grep</code>、<code>glob</code>、<code>context_insert</code> 等</span></div>
+        <div class="trow"><code>Hook</code><span>事件处理器 — 插件钩子，核心只留 <code>on_event</code></span></div>
+        <div class="trow"><code>Plugin</code><span>一组工具、处理器与提示词片段 — <code>ProcessPlugin</code>（独立进程）</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 上下文 ============ -->
+<section class="section" id="context">
+  <div class="wrap reveal">
+    <p class="kicker">上下文</p>
+    <h2 class="h-center">上下文，<br>就是一个文件。</h2>
+    <p class="lead-center">发给模型的每一条消息，原样存在会话目录的 <code>transcript.json</code> 里。<br>模型、你、插件，改的都是这一份。</p>
+
+    <figure class="shot reveal">
+      <img src="assets/shots/context-panel.png" width="2000" height="1250" alt="Nori 真实前端截图：右侧打开上下文文件面板，显示并可直接编辑 transcript.json 里的条目。" loading="lazy" decoding="async">
+      <figcaption>界面截图取自 Nori 真实前端（<code>nori-ui</code>）：上下文文件面板，直接编辑会话目录里的 <code>transcript.json</code>；演示数据。</figcaption>
+    </figure>
+
+    <div class="triple">
+      <div class="tri">
+        <h3>改坏了，退得回来。</h3>
+        <p>供应商返回 400/422 且上下文有未确认修改时，回滚到 <code>.state/transcript.last_good.json</code> 再试一轮。文件不是合法 JSON 时，坏原文留在 <code>log/broken/</code>。</p>
+      </div>
+      <div class="tri">
+        <h3>每次改动，有理由。</h3>
+        <p>Agent 用工具改自己的上下文，必须带 <code>context_reason</code>：1 至 120 字的单行说明，直接显示在对话里。</p>
+      </div>
+      <div class="tri">
+        <h3>配对，自动修补。</h3>
+        <p>一轮开始时补齐缺失的工具结果、删掉孤立的结果；回合被取消，没跑完的调用补一条「已取消」。</p>
+      </div>
+    </div>
+
+    <p class="footnote">限流、超时、5xx 自动重试 2 次并遵守 <code>Retry-After</code>（≤ 30 秒）；400 / 422 不重试。API 错误统一为 <code>{error, kind}</code> 的形状，工具失败则变成一条 <code>is_error: true</code> 的结果，回合继续。</p>
+
+    <div class="steps">
+      <h3 class="h-sub">一个回合，转四步。</h3>
+      <ol class="stepgrid">
+        <li><span class="sn">01</span><h4>采用修改</h4><p>检查 <code>transcript.json</code> 的哈希，变了就采用并告诉模型改成了几条；写坏则退回 <code>last_good</code>。</p></li>
+        <li><span class="sn">02</span><h4>调用模型</h4><p>整理请求、跑 <code>before_model</code> 钩子，流式拿回文字、思考与工具调用。</p></li>
+        <li><span class="sn">03</span><h4>执行工具</h4><p>内置或插件工具；<code>before_tool</code> / <code>after_tool</code> 可以改写、拦截，或往上下文里插一条。</p></li>
+        <li><span class="sn">04</span><h4>写回收尾</h4><p>结果写进上下文文件，跑 <code>turn_finished</code>，记进 <code>log/journal.jsonl</code>。还想调工具，就再转一圈。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 工具 ============ -->
+<section class="section" id="tools">
+  <div class="wrap reveal">
+    <p class="kicker">工具</p>
+    <h2 class="h-center">九个工具，<br>够用了。</h2>
+    <p class="lead-center">它们全部注册在最低优先级。插件写一个同名、优先级更高的工具，就能整个换掉。<br>遍历目录时跳过 <code>.git</code>、<code>node_modules</code>、<code>target</code>。</p>
+
+    <div class="toolgrid">
+      <div class="tool">
+        <div class="t-top"><code class="tname">bash</code><span class="tkind">执行</span></div>
+        <p><code>bash -lc</code> 在工作目录里执行，合并 stdout 与 stderr；超时或取消时杀掉整个进程组，末尾附 <code>[exit N, Xs]</code>。</p>
+        <p class="tmeta"><code>command</code> · <code>timeout_s</code> 默认 120（1–86400）· <code>description</code></p>
+      </div>
+      <div class="tool">
+        <div class="t-top"><code class="tname">bash_background</code><span class="tkind">后台</span></div>
+        <p>后台启动命令并立即返回 <code>task_id</code>。不随回合结束被杀，在「活动」页作为带「命令」标签的活动出现，输出实时写入 <code>log/background/&lt;task_id&gt;.log</code>。</p>
+        <p class="tmeta"><code>command</code> · <code>description</code></p>
+      </div>
+      <div class="tool">
+        <div class="t-top"><code class="tname">wait</code><span class="tkind">等待</span></div>
+        <p>等后台命令真实退出，一退出立刻返回退出码和输出尾部。<code>timeout_s</code> 只是本次等待窗口，到点返回运行中，绝不停止命令。</p>
+        <p class="tmeta"><code>task_id</code> · <code>timeout_s</code> 默认 30（1–1700）· <code>tail_chars</code> 默认 8000</p>
+      </div>
+      <div class="tool">
+        <div class="t-top"><code class="tname">read</code><span class="tkind">读取</span></div>
+        <p>读取文件，返回带行号的文本。</p>
+        <p class="tmeta"><code>path</code> · <code>offset</code> 默认 1 · <code>limit</code> 默认 2000</p>
+      </div>
+      <div class="tool">
+        <div class="t-top"><code class="tname">write</code><span class="tkind">写入</span></div>
+        <p>写出完整内容，创建缺失的父目录，文件已存在则替换。</p>
+        <p class="tmeta"><code>path</code> · <code>content</code></p>
+      </div>
+      <div class="tool">
+        <div class="t-top"><code class="tname">edit</code><span class="tkind">替换</span></div>
+        <p>按原文替换片段。<code>old_string</code> 不唯一且没开 <code>replace_all</code> 时直接失败，不会动文件。</p>
+        <p class="tmeta"><code>path</code> · <code>old_string</code> · <code>new_string</code> · <code>replace_all</code></p>
+      </div>
+      <div class="tool">
+        <div class="t-top"><code class="tname">grep</code><span class="tkind">搜索</span></div>
+        <p>按正则搜索文件内容。</p>
+        <p class="tmeta"><code>pattern</code> · <code>path</code> · <code>include</code> · <code>case_insensitive</code> · <code>output_mode</code> · <code>max_results</code> 默认 200</p>
+      </div>
+      <div class="tool">
+        <div class="t-top"><code class="tname">glob</code><span class="tkind">匹配</span></div>
+        <p>按路径模式找文件，按路径排序返回。</p>
+        <p class="tmeta"><code>pattern</code> · <code>path</code> · <code>max_results</code> 默认 500</p>
+      </div>
+      <div class="tool">
+        <div class="t-top"><code class="tname">context_insert</code><span class="tkind">上下文</span></div>
+        <p>模型往自己的上下文里插入条目；和插件、界面走同一条内部路径。</p>
+        <p class="tmeta"><code>items</code> · <code>name</code> · <code>context_reason</code>（必填，1–120 字）</p>
+      </div>
+    </div>
+
+    <p class="footnote reveal">工具失败时返回 <code>is_error: true</code> 的结果，回合继续，模型能看到失败原因；只有取消才会中断回合。完整输出存进会话目录的 <code>log/outputs/&lt;call_id&gt;.txt</code>，给模型的是截断版，并注明路径。</p>
+  </div>
+</section>
+
+<!-- ============ Manager ============ -->
+<section class="section" id="manager">
+  <div class="wrap reveal">
+    <p class="kicker">Manager · 插件 0.2.2</p>
+    <h2 class="h-center">你只管说目标，<br>剩下的它来盯。</h2>
+    <p class="lead-center">Manager 是跑在普通 Task 活动之上的一层协调者：<br>找到负责对应项目的活动、把活派下去、核对结果，并维护跨任务的长期记忆。</p>
+
+    <figure class="shot reveal">
+      <img src="assets/shots/manager-thread.png" width="2000" height="1250" alt="Nori 真实前端截图：Manager 会话里一次回复展开四次工具调用（activities、projects、create_activity、dispatch），下方是来源活动卡与改动卡片。" loading="lazy" decoding="async">
+      <figcaption>界面截图取自 Nori 真实前端（<code>nori-ui</code>）：Manager 会话，一次回复里的 4 次工具调用、来源活动卡与改动卡片；演示数据。</figcaption>
+    </figure>
+
+    <div class="triple">
+      <div class="tri">
+        <h3>严格动手边界。</h3>
+        <p>项目目录里的任何改动，哪怕一行配置，都通过 <code>activities</code> 找到对应活动再 <code>dispatch</code>。Manager 只做只读核对、服务启停，与项目外的杂事。</p>
+      </div>
+      <div class="tri">
+        <h3>停它，不连坐。</h3>
+        <p>停止 Manager 当前轮只停它自己的循环，不会取消已派出的 Task（<code>dispatch</code> 不携带 parent 取消绑定）。之后随时用 <code>wait_activities</code> / <code>activity_result</code> 取回结果。</p>
+      </div>
+      <div class="tri">
+        <h3>等得久，也回得快。</h3>
+        <p><code>dispatch</code> 默认同步等 120 秒；<code>wait_activities</code> 单次 1–900 秒、默认 900，活动全部结束会立刻提前返回。</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="split-col">
+        <h3 class="h-sub">十一个工具，各有分工。</h3>
+        <ul class="tlist">
+          <li><code>activities</code><span>按关键词匹配活动，省略则列最近 60 个</span></li>
+          <li><code>projects</code><span>列出工作区下的子项目</span></li>
+          <li><code>create_activity</code><span>用已确认的绝对路径建新任务</span></li>
+          <li><code>dispatch</code><span>目标 + 约束 + 验收条件；<code>wait</code> 默认 true，超时返回 <code>wait_timed_out</code>，任务继续</span></li>
+          <li><code>activity_result</code><span>即时查一次状态与最近一轮结果</span></li>
+          <li><code>wait_activities</code><span>按真实完成状态等待，1–900 秒，默认 900</span></li>
+          <li><code>brief</code><span>覆写活动简介：目标、状态、下一步，最多 2000 字</span></li>
+          <li><code>guidance_project</code><span>读写指导项目目录，改动立即生效</span></li>
+          <li><code>consolidate</code><span>把以往回合压成长期记忆，最多 6000 字</span></li>
+          <li><code>prompt_rules</code><span>list / save / remove 结构化提示词</span></li>
+          <li><code>rules_code</code><span>read / write / reset <code>rules.py</code>，写入前先校验</span></li>
+        </ul>
+      </div>
+      <div class="split-col">
+        <h3 class="h-sub">规则，写在两个文件里。</h3>
+        <pre class="code"><span class="c"># ~/.nori/plugin-data/manager/</span>
+prompts.json   <span class="c"># 名称 · 内容 · 作用对象 · 优先级 · 开关</span>
+rules.py       <span class="c"># 触发规则，默认：上下文占用 80% 时整理</span>
+
+<span class="c"># rules.py —— SDK 在 plugins/manager/sdk.py</span>
+<span class="k">from</span> sdk <span class="k">import</span> *
+
+style = prompt(<span class="s">'style'</span>, <span class="s">'回答用中文；代码里的注释用英文。'</span>)
+
+<span class="k">@on</span>(<span class="s">'turn_started'</span>)
+<span class="k">def</span> _(event, session):
+    <span class="k">if</span> <span class="s">'测试'</span> <span class="k">in</span> event.text:
+        inject(testing, to=<span class="s">'self'</span>)</pre>
+        <p class="tmeta">11 种事件、<code>@when_context(百分比)</code>、<code>{used}</code> <code>{window}</code> <code>{percent}</code> <code>{output}</code> 占位符。按文件修改时间热重载；界面表单、Manager 自己的工具、外部编辑器，改的都是同一份数据。</p>
+        <p class="tmeta"><code>hooks_global: true</code> 让规则钩子同时作用于 Task 与 Manager 会话。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 插件体系 ============ -->
+<section class="section" id="plugins">
+  <div class="wrap reveal">
+    <p class="kicker">插件</p>
+    <h2 class="h-center">能拆，能停，<br>也能整个换掉。</h2>
+    <p class="lead-center">一个插件包可以提供三样东西：<code>plugin.toml</code> 清单、一个进程（工具与钩子）、一个界面模块。<br>三样都是可选的。停用插件，它注册的一切都会被移除。</p>
+
+    <div class="pluggrid">
+      <div class="plug">
+        <span class="pnum">01</span>
+        <h3>清单与进程。</h3>
+        <p>进程插件用 stdin / stdout 上按行分隔的 JSON 通信：<code>describe</code>、<code>call</code>、<code>output</code>、<code>result</code>、<code>error</code>。任何语言都能写，宿主通道全双工，按 id 路由。</p>
+        <pre class="code"><span class="c"># plugin.toml</span>
+id = <span class="s">"hello-ui"</span>
+name = <span class="s">"Hello UI"</span>
+version = <span class="s">"0.1.0"</span>
+[dependencies]
+guard = <span class="s">"0.1.0"</span>
+[entry]
+command = [<span class="s">"python3"</span>, <span class="s">"main.py"</span>]
+[ui]
+module = <span class="s">"ui/index.js"</span></pre>
+      </div>
+      <div class="plug">
+        <span class="pnum">02</span>
+        <h3>界面与插槽。</h3>
+        <p>界面插件拿到 <code>host</code>：会话与发送、包管理、路由、插槽、命令、中间件、存储与 React。插槽有 <code>topbar</code>、<code>navigation</code>、<code>workspace</code>、<code>composer</code>、<code>aboveComposer</code>、<code>modelSettings</code>、<code>settings</code>。</p>
+        <pre class="code"><span class="c">// ui/index.js —— 用更高优先级换掉核心渲染器</span>
+<span class="k">export function</span> activate(host) {
+  host.ui.renderers.register({
+    id: <span class="s">'markdown-reply'</span>, priority: <span class="s">110</span>,
+    match: (b) =&gt; b.kind === <span class="s">'reply'</span>,
+    render: (b) =&gt; md(b.text)
+  })
+}</pre>
+      </div>
+      <div class="plug">
+        <span class="pnum">03</span>
+        <h3>十一种钩子。</h3>
+        <p>会话里发生的一切都是事件：<code>session_created</code>、<code>session_deleted</code>、<code>turn_started</code>、<code>before_model</code>、<code>model_responded</code>、<code>context_usage</code>、<code>before_tool</code>、<code>after_tool</code>、<code>context_edited</code>、<code>turn_finished</code>、<code>turn_failed</code>。</p>
+        <p class="tmeta"><code>before_model</code> 失败则这一轮失败；<code>before_tool</code> 失败则工具不执行；其余只记进日志，回合继续。事件调用 30 秒内不回答算超时。</p>
+      </div>
+      <div class="plug">
+        <span class="pnum">04</span>
+        <h3>热加载，与自定义接口。</h3>
+        <p>链接的包改完保存即可生效；新版本加载失败时，正在运行的版本保持不动。进程插件还能在 <code>describe</code> 里暴露自己的接口：<code>POST /api/plugins/{id}/call</code> 转成 <code>plugin_api</code>，前后端闭环留在插件里。</p>
+        <p class="tmeta">Rust 侧有 <code>nori-plugin</code> SDK：实现 <code>Plugin</code> 的 <code>tools</code> / <code>events</code> / <code>prompts</code>，交给 <code>serve()</code>。</p>
+      </div>
+    </div>
+
+    <figure class="shot reveal">
+      <img src="assets/shots/settings-plugins.png" width="1400" height="931" alt="Nori 真实前端截图：设置 → 插件，列出已安装的六个插件（Manager、模型服务商、Search、MCP、变更预览、Markdown），各带版本、进程/界面标签与开关。" loading="lazy" decoding="async">
+      <figcaption>界面截图取自 Nori 真实前端（<code>nori-ui</code>）：设置 → 插件里的六个默认插件，各自带版本、进程 / 界面标签与启用开关；演示数据。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 包管理器 ============ -->
+<section class="section" id="packages">
+  <div class="wrap reveal">
+    <p class="kicker">包管理器</p>
+    <h2 class="h-center">插件，像包一样装。</h2>
+    <p class="lead-center"><code>nori-pkg</code> 同时服务应用内插件页和终端里的 <code>nori pkg</code>。两者操作同一份数据，<br>运行中的应用会看到终端里的改动。</p>
+
+    <div class="split split-rev">
+      <div class="split-col">
+        <pre class="code"><span class="c"># 终端里的 nori pkg</span>
+nori pkg init
+nori pkg registry add NAME URL
+nori pkg search [QUERY]
+nori pkg info ID
+nori pkg install SPEC...
+nori pkg remove ID
+nori pkg update [ID...]
+nori pkg list
+nori pkg enable ID / disable ID
+nori pkg link DIR
+nori pkg verify
+
+<span class="c"># SPEC 的写法</span>
+guard  guard@^0.2  path:./dir  file:./pkg.tar.gz</pre>
+      </div>
+      <div class="split-col">
+        <h3 class="h-sub">依赖、校验、热加载。</h3>
+        <ul class="tlist">
+          <li><code>~/.nori</code><span><code>config.json</code> 源列表 · <code>lock.json</code> 已装与校验和 · <code>index/</code> 源缓存 · <code>packages/</code> · <code>links/</code></span></li>
+          <li><code>semver</code><span>裸版本号按 <code>^</code> 处理，选不出来就回溯，20,000 步内无解才报错</span></li>
+          <li><code>sha256</code><span>源给出校验和时，下载后核对，不一致就拒绝安装</span></li>
+          <li><code>link</code><span>把一个目录当包用，不复制；改完保存即可生效</span></li>
+          <li><code>1.5 s</code><span>每 1.5 秒检查磁盘：包变了热替换，<code>lock.json</code> 变了同步插件列表</span></li>
+        </ul>
+        <p class="tmeta">多个源合并使用，同一版本以先加入的源为准。安装、启用时被依赖的先启动；移除时只连带移掉专为它装的依赖。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 服务商 / MCP / 搜索 / Markdown / 变更 ============ -->
+<section class="section" id="ecosystem">
+  <div class="wrap reveal">
+    <p class="kicker">随包插件</p>
+    <h2 class="h-center">模型、搜索、公式、改动，<br>都是插件。</h2>
+    <p class="lead-center">六个默认插件随桌面版分发：Manager、providers、Markdown、MCP、Search、changes。<br>每一个都能单独链接、单独停用。</p>
+
+    <div class="cards4">
+      <article class="card">
+        <span class="ctag">providers · 0.1.0</span>
+        <h3>模型服务商。</h3>
+        <p>三种协议：<code>chat</code>（OpenAI Chat Completions）、<code>responses</code>、<code>anthropic</code>。内置 OpenAI、Anthropic、DeepSeek、OpenRouter、Gemini（OpenAI 兼容）、通义千问、Ollama 与自定义。</p>
+        <p class="tmeta">思考档位 <code>none</code> / <code>minimal</code> / <code>low</code> / <code>medium</code> / <code>high</code> / <code>xhigh</code>；Anthropic 按 1024 / 2048 / 4096 / 8192 / 16384 tokens 映射预算。</p>
+        <p class="tmeta">模型地址 <code>plugin://providers/&lt;服务商ID&gt;/&lt;模型ID&gt;</code>，按模型查 <code>context_window</code>。密钥只存本机 <code>NORI_HOME/plugin-data/providers/providers.json</code>，文件权限仅当前用户可读写。</p>
+      </article>
+      <article class="card">
+        <span class="ctag">mcp · 0.1.0</span>
+        <h3>MCP。</h3>
+        <p>支持本地 stdio 的 JSON-RPC 工具服务。配置放在 <code>NORI_MCP_CONFIG</code> 或 <code>NORI_HOME/plugin-data/mcp/servers.json</code>；无配置时不启动子进程。</p>
+        <p class="tmeta">工具注册为 <code>mcp_&lt;服务&gt;_&lt;工具&gt;</code>，单次调用超时 90 秒；只向子进程传递 <code>PATH</code>、<code>HOME</code> 与显式配置的 <code>env</code>。</p>
+        <p class="tmeta">不支持远程 HTTP 传输、资源或提示模板。</p>
+      </article>
+      <article class="card">
+        <span class="ctag">search · 0.1.0</span>
+        <h3>搜索。</h3>
+        <p>提供 <code>web_search({query, limit})</code>，默认查中文维基百科。设置 <code>NORI_SEARXNG_URL</code> 为启用 JSON 输出的 SearXNG 根地址，就切换为网页搜索。</p>
+        <p class="tmeta"><code>limit</code> 范围 1–10，默认 5；返回标题、链接和摘要。</p>
+      </article>
+      <article class="card">
+        <span class="ctag">markdown · 0.2.1</span>
+        <h3>Markdown + KaTeX。</h3>
+        <p>纯界面插件，注册渲染器 <code>markdown-reply</code>（优先级 110）换掉核心的回复气泡。CommonMark、GFM 表格、任务列表、删除线、自动链接、脚注、代码高亮（highlight.js）。</p>
+        <p class="tmeta">公式 <code>$…$</code>、<code>$$…$$</code>、<code>\[…\]</code>、<code>\(…\)</code>、<code>\begin{…}</code>；不开原始 HTML，图片显示为链接；增量补丁 DOM；思考内容也渲染（<code>markdown-thinking</code>）。停用即切回纯文本。</p>
+      </article>
+    </div>
+
+    <figure class="shot reveal">
+      <img src="assets/shots/settings-model.png" width="1200" height="798" alt="Nori 真实前端截图：设置 → 模型，默认模型为 Task 与 Manager 分别选择模型与思考档位。" loading="lazy" decoding="async">
+      <figcaption>界面截图取自 Nori 真实前端（<code>nori-ui</code>）：设置 → 模型，为 Task 与 Manager 分别选默认模型和思考档位，下方是模型服务商；演示数据。</figcaption>
+    </figure>
+
+    <div class="changes">
+      <div class="changes-copy">
+        <span class="ctag">changes · 0.1.0</span>
+        <h3 class="h-sub">改动，逐行看得见。</h3>
+        <p>每轮结束，在该轮回复下方冻结一张「N 个文件已修改 +增 −删」卡片。之后回合再改同一个文件，也不会重写早先那张卡片。点文件，右侧边栏打开这一轮的逐行 diff。</p>
+        <ul class="tlist">
+          <li><code>git</code><span>用 <code>git status</code> 找脏文件，<code>git show HEAD:&lt;path&gt;</code> 取基线</span></li>
+          <li><code>非 git</code><span>在 <code>before_tool</code> 对 <code>write</code> / <code>edit</code> 的目标文件存改前快照</span></li>
+          <li><code>limits</code><span>单文件 2 MB、每轮起始快照最多 300 个，二进制与超大文件跳过</span></li>
+          <li><code>data</code><span><code>NORI_HOME/plugin-data/changes/sessions/&lt;id&gt;/</code>；调用 <code>POST /api/plugins/changes/call</code> 的 <code>turns</code> / <code>diff</code></span></li>
+        </ul>
+      </div>
+      <figure class="shot reveal">
+        <img src="assets/shots/change-card.png" width="1520" height="314" alt="Nori 真实前端截图：changes 插件在回复下方生成的改动卡片，显示 3 个文件已修改、+128 −34 与三个文件名。" loading="lazy" decoding="async">
+        <figcaption>界面截图取自 Nori 真实前端（<code>nori-ui</code>）：<code>changes</code> 插件生成的冻结改动卡片；演示数据。</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 桌面版 ============ -->
+<section class="section" id="desktop">
+  <div class="wrap reveal">
+    <p class="kicker">桌面版</p>
+    <h2 class="h-center">关掉浏览器，<br>它还是个应用。</h2>
+    <p class="lead-center"><code>apps/nori-desktop</code> 是 Electron 外壳：自带 Chromium，不依赖系统 WebKitGTK 或 Chrome。<br>发布时把对应平台的 <code>nori</code> 后端、界面与六个默认插件一起打进安装包。</p>
+
+    <div class="triple">
+      <div class="tri">
+        <h3>一个实例，一棵进程树。</h3>
+        <p>单实例锁避免重复窗口与后端。启动时选一个空闲回环端口拉起后端，等 <code>/api/health</code> 就绪（最多 30 秒）；退出时连同 Python 插件子进程一起收掉。</p>
+      </div>
+      <div class="tri">
+        <h3>默认插件随包到达。</h3>
+        <p>六个默认插件打成普通副本，首次启动自动安装；升级时按内容比较刷新捆绑管理的副本，不覆盖你 <code>link</code> 的或源里装的包，已停用的保持停用，已卸载的不会重装。</p>
+      </div>
+      <div class="tri">
+        <h3>日志、外链、快捷键。</h3>
+        <p>后端日志写到 <code>&lt;NORI_HOME&gt;/logs/server.log</code>（超过 5 MB 轮转为 <code>.1</code>）。外链只放行 <code>https</code> / <code>http</code> / <code>mailto</code>；打包版去掉 Reload / DevTools，并屏蔽 Ctrl/Cmd+R、F5。</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-main">
+        <h3>Python ≥ 3.9，推荐 3.11+。</h3>
+        <p>除了纯前端的 Markdown，其余默认插件都是 Python 进程插件。Nori 会自动避开 Windows 应用商店的占位桩程序，也可以用 <code>NORI_PYTHON</code> 指定解释器。缺少 Python 时，界面会显示一条提示，点「重新检测」调用 <code>POST /api/plugins/retry</code> 重启插件，无需重启应用。</p>
+        <p class="tmeta">数据目录与 <code>nori serve</code> 共用 <code>~/.nori</code>。窗口本身没有工作目录，工具默认在用户主目录运行，可用 <code>NORI_WORKSPACE</code> 覆盖。</p>
+      </div>
+    </div>
+
+    <h3 class="h-sub mt">从标签到安装包。</h3>
+    <p class="lead-left">推送 <code>v*</code> 标签（或在 Actions 页面手动运行）时，<code>.github/workflows/release.yml</code> 在各平台原生 runner 上分别构建，再由 release 任务汇总。发布说明取自 <code>docs/releases/&lt;标签&gt;.md</code>；标签名带 <code>-</code> 自动标为 prerelease。</p>
+    <div class="matrix">
+      <div class="mhead"><span>平台</span><span>架构与 runner</span><span>产物</span></div>
+      <div class="mrow"><span>Linux</span><span>x86_64（ubuntu-22.04）、aarch64（ubuntu-24.04-arm）</span><span>AppImage、deb、rpm</span></div>
+      <div class="mrow"><span>macOS</span><span>Apple Silicon（macos-latest）、Intel（macos-15-intel）</span><span>dmg：<code>Nori-&lt;version&gt;-arm64.dmg</code> / <code>-x64.dmg</code></span></div>
+      <div class="mrow"><span>Windows</span><span>x86_64（windows-latest）、ARM64（windows-11-arm）</span><span>x64：NSIS exe + MSI；ARM64：仅 NSIS exe</span></div>
+    </div>
+    <p class="footnote">每个矩阵项先构建界面、编译对应 target 的 <code>nori</code> 后端并拷进 <code>apps/nori-desktop/server/</code>，再用 <code>npx electron-builder ${{ matrix.builderArgs }} --publish never</code> 打包（如 <code>--linux --x64</code>、<code>--mac --arm64</code>、<code>--win nsis msi --x64</code>）。release 任务校验产物恰好 11 个安装包，重跑用 <code>--clobber</code> 补齐。<br>macOS 包为 ad-hoc 签名且未公证，首次打开可在「系统设置 → 隐私与安全性」点「仍要打开」，或执行 <code>xattr -cr /Applications/Nori.app</code>；Windows 未签名，SmartScreen 选「更多信息 → 仍要运行」。</p>
+  </div>
+</section>
+
+<!-- ============ 界面一览 ============ -->
+<section class="section" id="interface">
+  <div class="wrap reveal">
+    <p class="kicker">界面</p>
+    <h2 class="h-center">每一件事，<br>都在它该在的地方。</h2>
+    <p class="lead-center">左边是活动，中间是对话与工作过程，右边是这一轮的改动与上下文用量。<br>没有折叠起来的神秘状态。</p>
+
+    <figure class="shot reveal">
+      <img src="assets/shots/diff-panel.png" width="2000" height="1250" alt="Nori 真实前端截图：右侧打开 Diff 面板，逐行对比本轮改动的文件，左侧是带表格与公式的 Markdown 回复和改动卡片。" loading="lazy" decoding="async">
+      <figcaption>界面截图取自 Nori 真实前端（<code>nori-ui</code>）：Diff 侧栏、Markdown 回复与改动卡片同屏；演示数据。</figcaption>
+    </figure>
+
+    <div class="shot-pair reveal">
+      <figure class="shot">
+        <img src="assets/shots/welcome.png" width="1600" height="1000" alt="Nori 真实前端截图：空活动的欢迎页，中央是欢迎图与「交给 Manager 什么任务？」，下方输入框带模型、思考档位与上下文用量。" loading="lazy" decoding="async">
+        <figcaption>空活动的欢迎页：欢迎图 <code>nori-work.png</code>、提示语与带模型 / 思考档位 / 上下文用量的输入框；演示数据。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/shots/context-popover.png" width="642" height="686" alt="Nori 真实前端截图：上下文用量浮层，显示已用 156k / 200k、78%，以及系统提示词、工具定义、用户消息、系统提醒、模型回复、工具结果六类占比。" loading="lazy" decoding="async">
+        <figcaption>输入框上的上下文用量浮层：六类明细与占比（系统提示词、工具定义、用户消息、系统提醒、模型回复、工具结果）。</figcaption>
+      </figure>
+    </div>
+
+    <div class="actbar">
+      <div class="act-copy">
+        <h3 class="h-sub">活动，就是会话。</h3>
+        <p>在右侧栏统一搜索和切换。每次新建的是一个普通活动；带专属身份（<code>profile</code>）时，返回该身份已有的聊天或新建一个。工作目录必须已存在。</p>
+      </div>
+      <ul class="tlist act-list">
+        <li><code>POST /api/sessions</code><span><code>{title?, workspace?, profile?}</code>；<code>GET /api/sessions</code> 返回全部元数据</span></li>
+        <li><code>PATCH …/{id}</code><span>改标题、简介（最长 2000 字）或 <code>workspace</code>（指导项目）；<code>workspace</code> 可单独传，回合中途也生效</span></li>
+        <li><code>…/messages</code><span><code>{text, wait?, parent?}</code>，默认异步；<code>wait: true</code> 等待整轮，返回 completed / failed / cancelled</span></li>
+        <li><code>…/model</code><span>仅覆盖该活动的模型；传 <code>null</code> 恢复跟随</span></li>
+        <li><code>sender</code><span>消息可带 <code>sender: "manager"</code>，存进条目的 <code>sender</code> 字段，界面显示为蓝色气泡</span></li>
+        <li><code>409</code><span>父活动取消会向下传递；父活动已结束、目标正忙，或简介与当前不符时返回 409</span></li>
+      </ul>
+    </div>
+
+    <figure class="shot shot-inline reveal">
+      <img src="assets/shots/summary-dialog.png" width="1160" height="860" alt="Nori 真实前端截图：活动简介编辑窗，显示活动标题、工作目录、目标、进展、阻塞、下一步与字数计数。" loading="lazy" decoding="async">
+      <figcaption>界面截图取自 Nori 真实前端（<code>nori-ui</code>）：活动简介窗，写目标、进展、阻塞与下一步，最多 2000 字；演示数据。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 上手 ============ -->
+<section class="section" id="start">
+  <div class="wrap reveal">
+    <p class="kicker">上手</p>
+    <h2 class="h-center">从源码，<br>到 127.0.0.1:8787。</h2>
+    <p class="lead-center">以下命令取自仓库 README 的「运行（开发版）」与「桌面版与发布」两节，原样给出。<br>数据默认放在 <code>~/.nori</code>（<code>NORI_HOME</code> 可改），工具在启动目录（<code>--workspace</code>）运行。</p>
+
+    <div class="qgrid">
+      <div class="qstep">
+        <div class="qhead"><span class="qnum">1</span><h3>构建核心与界面</h3></div>
+        <p>先是 Rust 侧的命令行，然后是界面依赖与构建产物。</p>
+        <div class="codewrap">
+          <button class="copy" type="button" aria-label="复制命令">复制</button>
+          <pre class="code"><code>cargo build -p nori-cli
+cd apps/nori-ui &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; cd ../..</code></pre>
+        </div>
+      </div>
+
+      <div class="qstep">
+        <div class="qhead"><span class="qnum">2</span><h3>按需链接插件</h3></div>
+        <p>可选。使用自定义 <code>NORI_HOME</code> 时，链接和启动须用同一个 <code>NORI_HOME</code>。除纯前端的 Markdown 外都需要系统有 Python（≥ 3.9，推荐 3.11+），插件会自动避开 Windows 应用商店的 Python 占位桩程序，也可以用 <code>NORI_PYTHON</code> 指定解释器路径。</p>
+        <div class="codewrap">
+          <button class="copy" type="button" aria-label="复制命令">复制</button>
+          <pre class="code"><code>./target/debug/nori pkg link ./plugins/manager
+./target/debug/nori pkg link ./plugins/providers
+./target/debug/nori pkg link ./plugins/search
+./target/debug/nori pkg link ./plugins/mcp
+./target/debug/nori pkg link ./plugins/changes
+./target/debug/nori pkg link ./plugins/markdown/package</code></pre>
+        </div>
+      </div>
+
+      <div class="qstep">
+        <div class="qhead"><span class="qnum">3</span><h3>启动并打开浏览器</h3></div>
+        <p>打开 <code>http://127.0.0.1:8787</code>。启用 providers 后可以不设 <code>NORI_API_BASE</code> / <code>NORI_API_KEY</code> / <code>NORI_MODEL</code>，直接启动后在「设置 → 模型服务商」里添加服务商并拉取模型，再到「默认模型」分别为 Task 和 Manager 选模型。系统缺少 Python 时界面会显示提示条（Python ≥ 3.9，推荐 3.11+），点「重新检测」会调用 <code>POST /api/plugins/retry</code> 重启插件，无需重启应用。</p>
+        <div class="codewrap">
+          <button class="copy" type="button" aria-label="复制命令">复制</button>
+          <pre class="code"><code>NORI_API_BASE=https://api.example.com/v1 \
+NORI_API_KEY=... \
+NORI_MODEL=... \
+./target/debug/nori serve --static apps/nori-ui/dist</code></pre>
+        </div>
+      </div>
+
+      <div class="qstep">
+        <div class="qhead"><span class="qnum">4</span><h3>可选：桌面版（Electron）</h3></div>
+        <p>用桌面版替代 <code>nori serve</code> + 浏览器。它只需要 Rust 工具链和 Node.js，不需要系统 WebKitGTK 开发库；数据目录与 <code>nori serve</code> 共用。本地调试也可以在 <code>cargo build -p nori-cli</code> 和前端构建后直接运行 <code>cd apps/nori-desktop &amp;&amp; npm start</code>（默认找 <code>../../target/debug/nori</code> 和 <code>../nori-ui/dist</code>）。产物输出在 <code>apps/nori-desktop/release/</code>。</p>
+        <div class="codewrap">
+          <button class="copy" type="button" aria-label="复制命令">复制</button>
+          <pre class="code"><code>cd apps/nori-ui &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; cd ../..
+cargo build --release -p nori-cli
+# 把后端二进制放到桌面版打包资源目录（Windows 复制 target/release/nori.exe 到 server/nori.exe）
+mkdir -p apps/nori-desktop/server
+cp target/release/nori apps/nori-desktop/server/nori
+cd apps/nori-desktop &amp;&amp; npm ci
+npx electron-builder --linux    # macOS 用 --mac，Windows 用 --win</code></pre>
+        </div>
+      </div>
+
+      <div class="qstep">
+        <div class="qhead"><span class="qnum">5</span><h3>可选：Markdown 插件</h3></div>
+        <p>在「插件 → 安装」里链接 <code>plugins/markdown/package</code> 的绝对路径，或在项目根目录运行第 2 步里的 <code>nori pkg link ./plugins/markdown/package</code>。修改 Markdown 插件源码后重新打包：</p>
+        <div class="codewrap">
+          <button class="copy" type="button" aria-label="复制命令">复制</button>
+          <pre class="code"><code>npm --prefix plugins/markdown ci
+npm --prefix plugins/markdown run build</code></pre>
+        </div>
+      </div>
+
+      <div class="qstep">
+        <div class="qhead"><span class="qnum">6</span><h3>试示例插件与依赖解析</h3></div>
+        <p>本地源打包好两个示例插件，<code>install hello-ui</code> 会把依赖 <code>guard</code> 一起装上。</p>
+        <div class="codewrap">
+          <button class="copy" type="button" aria-label="复制命令">复制</button>
+          <pre class="code"><code>node examples/registry/build.mjs
+nori pkg registry add examples examples/registry
+nori pkg install hello-ui        # 会把依赖 guard 一起装上</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="verify">
+      <div class="verify-head">
+        <h3 class="h-sub">跑一遍验证。</h3>
+        <p>改插件源码之后，界面插件可以用 <code>node apps/nori-ui/scripts/build-ui-plugin.mjs &lt;入口&gt; &lt;输出&gt;</code> 打包；链接的包改完保存，核心每 1.5 秒检查一次。</p>
+      </div>
+      <div class="codewrap">
+        <button class="copy" type="button" aria-label="复制命令">复制</button>
+        <pre class="code"><code>cargo test --workspace
+python3 plugins/test_integration.py
+python3 plugins/test_providers.py
+cargo clippy --workspace --all-targets -- -D warnings
+cd apps/nori-ui &amp;&amp; npm run build
+npm --prefix plugins/markdown test</code></pre>
+      </div>
+    </div>
+
+    <div class="cli">
+      <h3 class="h-sub">命令行速览。</h3>
+      <pre class="code"><code>nori serve [--root DIR] [--workspace DIR] [--port N] [--static DIR]
+nori pkg [--root DIR] &lt;command&gt;
+# 环境变量：NORI_HOME（默认 ~/.nori）、NORI_API_BASE、NORI_API_KEY、
+#           NORI_MODEL、NORI_PORT、NORI_WORKSPACE（桌面版）</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 文档索引 ============ -->
+<section class="section" id="docs">
+  <div class="wrap reveal">
+    <p class="kicker">文档</p>
+    <h2 class="h-center">都在仓库里。</h2>
+    <p class="lead-center">没有站外的知识库。命令、路径、端口与名称，都来自这些文件；<br>以上文档均在仓库的 <code>docs/</code> 目录（<code>README.md</code> 在仓库根目录），点文件名在 GitHub 上读原文。</p>
+
+    <div class="docs">
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/README.md" target="_blank" rel="noopener">
+        <code>README.md</code>
+        <p>项目总览、开发版运行、桌面版与发布流程、验证命令</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/core-api.md" target="_blank" rel="noopener">
+        <code>docs/core-api.md</code>
+        <p>核心 API：回合循环、可替换的 trait、事件系统、上下文条目、会话</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/context.md" target="_blank" rel="noopener">
+        <code>docs/context.md</code>
+        <p>上下文：文件格式、编辑何时生效、插入、日志和恢复</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/errors.md" target="_blank" rel="noopener">
+        <code>docs/errors.md</code>
+        <p>错误处理：每一层的失败怎么恢复、怎么报告，怎么读会话日志</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/tools.md" target="_blank" rel="noopener">
+        <code>docs/tools.md</code>
+        <p>工具：九个内置工具的参数与行为（含 <code>bash_background</code>、<code>wait</code>）</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/plugin-api.md" target="_blank" rel="noopener">
+        <code>docs/plugin-api.md</code>
+        <p>插件 API：界面插件、进程插件协议、<code>plugin.toml</code>、钩子、渲染器</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/packages.md" target="_blank" rel="noopener">
+        <code>docs/packages.md</code>
+        <p>包管理器：源、依赖、命令行、应用内接口、热加载</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/runtime.md" target="_blank" rel="noopener">
+        <code>docs/runtime.md</code>
+        <p>运行时 API 与可选插件：全局设置、模型选择、服务商、专属身份、活动接口、Manager、MCP、Search</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.1.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.1.md</code>
+        <p>v0.1：包含什么、各平台安装包、安装前须知</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.2.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.2.md</code>
+        <p>v0.2：Manager 任务管家与共享提示词规则、插件通用 API、变更预览、上下文用量 API</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.2.1.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.2.1.md</code>
+        <p>v0.2.1：dispatch 死锁与会话锁误判修复、Manager 指导项目、界面流畅度</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.3.md</code>
+        <p>v0.3：桌面版换成自带 Chromium 的 Electron，内置 nori 后端与完整打包</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.1.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.3.0-pre.1.md</code>
+        <p>v0.3.0-pre.1：Electron 桌面版、指导项目、内置提示词规则、双侧变更卡片</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.2.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.3.0-pre.2.md</code>
+        <p>v0.3.0-pre.2：打包冲突修复与核心上下文编辑行为修复</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.3.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.3.0-pre.3.md</code>
+        <p>v0.3.0-pre.3：打包修复（取代未发布的 pre.2）</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.4.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.3.0-pre.4.md</code>
+        <p>v0.3.0-pre.4：后台命令作为一等活动、内置 <code>bash_background</code> / <code>wait</code>、等待与查询类 dispatch 工具、RPM build-id 修复</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.5.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.3.0-pre.5.md</code>
+        <p>v0.3.0-pre.5：手动停止 Manager 后残留「回合运行中」与实时流回放修复</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.6.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.3.0-pre.6.md</code>
+        <p>v0.3.0-pre.6：修复全新安装桌面版默认插件为零的打包缺陷</p>
+      </a>
+      <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.7.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.3.0-pre.7.md</code>
+        <p>v0.3.0-pre.7：Windows 插件管道错误修复、桌面单实例 / 外链白名单 / 日志、macOS ad-hoc 签名与 11 个安装包校验</p>
+      </a>
+      <a class="doc doc-hl" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.3.0.md</code>
+        <p>v0.3.0（当前正式版，取代 pre.1–pre.7）：Manager 多轮自主监督与动态契约、默认插件随包分发且升级时刷新、Electron 桌面生命周期</p>
+      </a>
+    </div>
+
+    <p class="doc-plug">插件目录：<a href="https://github.com/wangyuahn/nori/tree/main/plugins/manager" target="_blank" rel="noopener">manager</a><a href="https://github.com/wangyuahn/nori/tree/main/plugins/providers" target="_blank" rel="noopener">providers</a><a href="https://github.com/wangyuahn/nori/tree/main/plugins/search" target="_blank" rel="noopener">search</a><a href="https://github.com/wangyuahn/nori/tree/main/plugins/mcp" target="_blank" rel="noopener">mcp</a><a href="https://github.com/wangyuahn/nori/tree/main/plugins/changes" target="_blank" rel="noopener">changes</a><a href="https://github.com/wangyuahn/nori/tree/main/plugins/markdown" target="_blank" rel="noopener">markdown</a><a href="https://github.com/wangyuahn/nori/tree/main/plugins/prompts" target="_blank" rel="noopener">prompts</a></p>
+  </div>
+</section>
+
+<!-- ============ 结尾 CTA ============ -->
+<section class="section sec-end">
+  <div class="wrap reveal">
+    <h2 class="h-center h-end">熟悉的终端，<br>新的编码代理。</h2>
+    <p class="lead-center">插件优先，上下文透明。Nori 0.3.0 已经在仓库里。</p>
+    <div class="end-cta">
+      <a class="pill" href="#start">从源码跑起来</a>
+      <a class="tlink" href="#docs">翻一遍文档 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="nori.png" width="28" height="25" alt="">
+      <div>
+        <h4>Nori 介绍站</h4>
+        <p>插件优先的编码 Agent 运行时 · v0.3.0</p>
+        <p class="foot-links"><a href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">Releases</a></p>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>素材来源</h4>
+      <p><code>nori.png</code> 与 <code>nori-work.png</code> 来自仓库的 <code>apps/nori-ui/public</code>；页面截图（<code>assets/shots/</code>）来自仓库真实前端渲染（<code>apps/nori-ui</code> 的 <code>dist</code> 与插件 UI，在本地 mock bridge 上拍摄），演示数据；全部为本站本地文件，不引用任何外部资源。</p>
+    </div>
+    <div class="foot-col">
+      <h4>本文事实核对</h4>
+      <p><code>README.md</code>、<code>docs/*.md</code>、<code>docs/releases/*.md</code> 与 <code>crates/</code>、<code>plugins/</code> 源码。</p>
+    </div>
+    <div class="foot-col">
+      <h4>关于本站</h4>
+      <p>单页静态站点：无外部请求、无构建步骤、无追踪脚本，<code>file://</code> 可直接打开；外链只指向 GitHub 仓库与 Releases。</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
