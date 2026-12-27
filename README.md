@@ -4,6 +4,11 @@
 零构建、零依赖、零外部请求：没有 CDN、没有外链字体、没有统计脚本，全部相对路径，`file://` 可直接打开。
 页面里的界面图**全部是真实 Nori 前端（`apps/nori-ui/dist` + 插件 UI bundle）在本地 mock bridge 上渲染后截下来的真截图**，不是手绘示意图。
 
+## 线上地址
+
+- GitHub Pages：<https://wangyuahn.github.io/nori-site/>
+- 仓库：<https://github.com/wangyuahn/nori-site>（`main` 分支根目录，已启用 Pages）
+
 ## 预览
 
 直接打开 `index.html`；或起一个本地静态服务器：
