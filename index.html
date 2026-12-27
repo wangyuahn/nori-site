@@ -42,7 +42,7 @@
 <section class="hero" id="top">
   <div class="wrap hero-wrap">
     <div class="hero-copy reveal">
-      <p class="eyebrow"><span class="dot dot-green" aria-hidden="true"></span>v0.3.0 · 插件优先的编码 Agent 运行时</p>
+      <p class="eyebrow"><span class="dot dot-green" aria-hidden="true"></span>v0.3.0 正式版 · v0.3.1-pre.1 预发布 · 插件优先的编码 Agent 运行时</p>
       <h1>一个回合，<br>一份上下文。</h1>
       <p class="hero-lead">一个回合循环、一份可直接编辑的上下文文件、九个内置工具、可热加载插件，以及带依赖解析的包管理器。</p>
       <div class="hero-cta">
@@ -51,6 +51,7 @@
         <a class="tlink" href="#interface">看它长什么样 <span aria-hidden="true">→</span></a>
       </div>
       <p class="hero-meta">Rust · 五个 crate，两个应用 · 活动即会话 · 数据默认在 <code>~/.nori</code></p>
+      <p class="hero-pre">最新正式版 <a href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">v0.3.0</a> · 预发布 <a href="https://github.com/wangyuahn/nori/releases/tag/v0.3.1-pre.1" target="_blank" rel="noopener">v0.3.1-pre.1</a>：provider presets、多模态 <code>read</code>、详细错误报告</p>
     </div>
 
     <figure class="shot shot-hero reveal">
@@ -79,7 +80,7 @@
     </div>
   </div>
   <div class="wrap">
-    <p class="footnote reveal">目前为 <strong>v0.3.0</strong> 正式版（取代 v0.3.0-pre.1 至 pre.7）：Manager 插件 0.2.2、Markdown 插件 0.2.1、changes 插件 0.1.0。除了 Markdown 是纯界面插件，其余默认插件都需要系统有 Python（≥ 3.9，推荐 3.11+）。</p>
+    <p class="footnote reveal">Latest 正式版为 <strong>v0.3.0</strong>（取代 v0.3.0-pre.1 至 pre.7）；最新预发布为 <strong>v0.3.1-pre.1</strong>。插件版本：Manager 0.2.2、providers 0.2.0、Markdown 0.2.1、changes 0.1.0、Search / MCP 0.1.0。除了 Markdown 是纯界面插件，其余默认插件都需要系统有 Python（≥ 3.9，推荐 3.11+）。</p>
   </div>
 </section>
 
@@ -155,7 +156,7 @@
     <div class="triple">
       <div class="tri">
         <h3>改坏了，退得回来。</h3>
-        <p>供应商返回 400/422 且上下文有未确认修改时，回滚到 <code>.state/transcript.last_good.json</code> 再试一轮。文件不是合法 JSON 时，坏原文留在 <code>log/broken/</code>。</p>
+        <p>供应商返回 400/422 且上下文有未确认修改时，回滚到 <code>.state/transcript.last_good.json</code> 再试一轮；它只在模型调用接受请求后才写入，回滚的是真正被接受过的版本。文件不是合法 JSON 时，坏原文留在 <code>log/broken/</code>。</p>
       </div>
       <div class="tri">
         <h3>每次改动，有理由。</h3>
@@ -163,11 +164,11 @@
       </div>
       <div class="tri">
         <h3>配对，自动修补。</h3>
-        <p>一轮开始时补齐缺失的工具结果、删掉孤立的结果；回合被取消，没跑完的调用补一条「已取消」。</p>
+        <p>同批工具结果始终连续排列：并行 <code>read</code> 图片产生的插入项排在整批 <code>tool</code> 结果之后；一轮开始时补齐缺失结果、把夹在批次中间的非 <code>tool</code> 条目挪到整批之后，旧会话随之自愈。</p>
       </div>
     </div>
 
-    <p class="footnote">限流、超时、5xx 自动重试 2 次并遵守 <code>Retry-After</code>（≤ 30 秒）；400 / 422 不重试。API 错误统一为 <code>{error, kind}</code> 的形状，工具失败则变成一条 <code>is_error: true</code> 的结果，回合继续。</p>
+    <p class="footnote">限流、超时、5xx 自动重试 2 次并遵守 <code>Retry-After</code>（≤ 30 秒）；400 / 422 不重试。API 错误统一为 <code>{error, kind}</code>，工具失败则变成一条 <code>is_error: true</code> 的结果，回合继续。错误串第一行是结论、往下是完整诊断（上游响应体、关键请求头、脱敏后的请求摘要、traceback）；界面默认只露第一行，可展开「详细信息」并一键复制完整错误，密钥与 base64 媒体在展示前脱敏。</p>
 
     <div class="steps">
       <h3 class="h-sub">一个回合，转四步。</h3>
@@ -206,8 +207,8 @@
       </div>
       <div class="tool">
         <div class="t-top"><code class="tname">read</code><span class="tkind">读取</span></div>
-        <p>读取文件，返回带行号的文本。</p>
-        <p class="tmeta"><code>path</code> · <code>offset</code> 默认 1 · <code>limit</code> 默认 2000</p>
+        <p>读取文件，返回带行号的文本；图片（PNG / JPEG / GIF / WebP）按当前模型的输入模态作为图像附件放进上下文，读取图片时必须带 <code>context_reason</code>。模态未确认时乐观发送，明确不支持图片的模型返回清晰的工具错误。</p>
+        <p class="tmeta"><code>path</code> · <code>offset</code> 默认 1 · <code>limit</code> 默认 2000（仅文本）· <code>context_reason</code>（图片必填）</p>
       </div>
       <div class="tool">
         <div class="t-top"><code class="tname">write</code><span class="tkind">写入</span></div>
@@ -231,8 +232,8 @@
       </div>
       <div class="tool">
         <div class="t-top"><code class="tname">context_insert</code><span class="tkind">上下文</span></div>
-        <p>模型往自己的上下文里插入条目；和插件、界面走同一条内部路径。</p>
-        <p class="tmeta"><code>items</code> · <code>name</code> · <code>context_reason</code>（必填，1–120 字）</p>
+        <p>模型往自己的上下文里插入条目（文本，或带 <code>paths</code> 的本地图片附件）；和插件、界面走同一条内部路径。</p>
+        <p class="tmeta"><code>items</code>（可带 <code>paths</code>，每项 1–8 张）· <code>name</code> · <code>context_reason</code>（必填，1–120 字）</p>
       </div>
     </div>
 
@@ -412,11 +413,11 @@ guard  guard@^0.2  path:./dir  file:./pkg.tar.gz</pre>
 
     <div class="cards4">
       <article class="card">
-        <span class="ctag">providers · 0.1.0</span>
+        <span class="ctag">providers · 0.2.0</span>
         <h3>模型服务商。</h3>
-        <p>三种协议：<code>chat</code>（OpenAI Chat Completions）、<code>responses</code>、<code>anthropic</code>。内置 OpenAI、Anthropic、DeepSeek、OpenRouter、Gemini（OpenAI 兼容）、通义千问、Ollama 与自定义。</p>
-        <p class="tmeta">思考档位 <code>none</code> / <code>minimal</code> / <code>low</code> / <code>medium</code> / <code>high</code> / <code>xhigh</code>；Anthropic 按 1024 / 2048 / 4096 / 8192 / 16384 tokens 映射预算。</p>
-        <p class="tmeta">模型地址 <code>plugin://providers/&lt;服务商ID&gt;/&lt;模型ID&gt;</code>，按模型查 <code>context_window</code>。密钥只存本机 <code>NORI_HOME/plugin-data/providers/providers.json</code>，文件权限仅当前用户可读写。</p>
+        <p>三种协议：<code>chat</code>（OpenAI Chat Completions）、<code>responses</code>、<code>anthropic</code>。预置服务商来自 <code>models.dev</code> 目录（内置 138 个预设、离线回退缓存），预填根地址、协议、环境变量名与模型参数；也支持自定义 OpenAI 兼容服务商。</p>
+        <p class="tmeta">思考档位按模型目录原值原序保留（如 DeepSeek 的 <code>none</code> / <code>low</code> / <code>high</code> / <code>max</code>），支持每模型 <code>variants</code> 与 <code>effort_source</code>（auto / manual）；Anthropic 把 <code>none</code> 转为禁用思考，其余按 1024 / 2048 / 4096 / 8192 / 16384 / 32768 tokens 映射预算。</p>
+        <p class="tmeta"><code>reasoning_passthrough</code>（auto / on / off）决定是否把历史思考作为 <code>reasoning_content</code> 回传；模型元数据按「手动 &gt; 上游 <code>/models</code> &gt; <code>models.dev</code>」补齐。模型地址 <code>plugin://providers/&lt;服务商ID&gt;/&lt;模型ID&gt;</code>；密钥只存本机 <code>NORI_HOME/plugin-data/providers/providers.json</code>，文件权限仅当前用户可读写。</p>
       </article>
       <article class="card">
         <span class="ctag">mcp · 0.1.0</span>
@@ -677,15 +678,15 @@ nori pkg [--root DIR] &lt;command&gt;
       </a>
       <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/context.md" target="_blank" rel="noopener">
         <code>docs/context.md</code>
-        <p>上下文：文件格式、编辑何时生效、插入、日志和恢复</p>
+        <p>上下文：文件格式、工具批次顺序不变量、<code>reasoning</code> 回传、编辑何时生效、插入、日志和恢复</p>
       </a>
       <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/errors.md" target="_blank" rel="noopener">
         <code>docs/errors.md</code>
-        <p>错误处理：每一层的失败怎么恢复、怎么报告，怎么读会话日志</p>
+        <p>错误处理：每一层的失败怎么恢复、怎么报告；多行详细错误与界面折叠、怎么读会话日志</p>
       </a>
       <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/tools.md" target="_blank" rel="noopener">
         <code>docs/tools.md</code>
-        <p>工具：九个内置工具的参数与行为（含 <code>bash_background</code>、<code>wait</code>）</p>
+        <p>工具：九个内置工具的参数与行为（含图片 <code>read</code>、<code>bash_background</code>、<code>wait</code>）</p>
       </a>
       <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/plugin-api.md" target="_blank" rel="noopener">
         <code>docs/plugin-api.md</code>
@@ -697,7 +698,7 @@ nori pkg [--root DIR] &lt;command&gt;
       </a>
       <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/runtime.md" target="_blank" rel="noopener">
         <code>docs/runtime.md</code>
-        <p>运行时 API 与可选插件：全局设置、模型选择、服务商、专属身份、活动接口、Manager、MCP、Search</p>
+        <p>运行时 API 与可选插件：全局设置、模型选择、思考档位与 <code>reasoning_passthrough</code>、服务商与 <code>models.dev</code> 目录、专属身份、活动接口、Manager、MCP、Search</p>
       </a>
       <a class="doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.1.md" target="_blank" rel="noopener">
         <code>docs/releases/v0.1.md</code>
@@ -745,7 +746,11 @@ nori pkg [--root DIR] &lt;command&gt;
       </a>
       <a class="doc doc-hl" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0.md" target="_blank" rel="noopener">
         <code>docs/releases/v0.3.0.md</code>
-        <p>v0.3.0（当前正式版，取代 pre.1–pre.7）：Manager 多轮自主监督与动态契约、默认插件随包分发且升级时刷新、Electron 桌面生命周期</p>
+        <p>v0.3.0（当前 Latest 正式版，取代 pre.1–pre.7）：Manager 多轮自主监督与动态契约、默认插件随包分发且升级时刷新、Electron 桌面生命周期</p>
+      </a>
+      <a class="doc doc-pre" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.1-pre.1.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.3.1-pre.1.md</code>
+        <p>v0.3.1-pre.1（预发布，非 Latest）：provider presets 与原生 effort、<code>models.dev</code> 自动补齐、多模态 <code>read</code> 与并行工具批次 400 修复、<code>reasoning_content</code> 回传、可折叠的详细错误报告</p>
       </a>
     </div>
 
@@ -757,7 +762,7 @@ nori pkg [--root DIR] &lt;command&gt;
 <section class="section sec-end">
   <div class="wrap reveal">
     <h2 class="h-center h-end">熟悉的终端，<br>新的编码代理。</h2>
-    <p class="lead-center">插件优先，上下文透明。Nori 0.3.0 已经在仓库里。</p>
+    <p class="lead-center">插件优先，上下文透明。Nori 0.3.0 正式版已在仓库里，<br>v0.3.1-pre.1 预发布也已上线。</p>
     <div class="end-cta">
       <a class="pill" href="#start">从源码跑起来</a>
       <a class="tlink" href="#docs">翻一遍文档 <span aria-hidden="true">→</span></a>
@@ -773,7 +778,7 @@ nori pkg [--root DIR] &lt;command&gt;
       <img src="nori.png" width="28" height="25" alt="">
       <div>
         <h4>Nori 介绍站</h4>
-        <p>插件优先的编码 Agent 运行时 · v0.3.0</p>
+        <p>插件优先的编码 Agent 运行时 · v0.3.0（Latest）· v0.3.1-pre.1（pre）</p>
         <p class="foot-links"><a href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">Releases</a></p>
       </div>
     </div>

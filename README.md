@@ -1,6 +1,6 @@
-# Nori 介绍站 · v9
+# Nori 介绍站 · v10
 
-介绍 [Nori](../../nori-rust)（插件优先的编码 Agent 运行时，Rust 实现，当前 **v0.3.0**）的中文纯静态单页网站。
+介绍 [Nori](../../nori-rust)（插件优先的编码 Agent 运行时，Rust 实现，Latest 正式版 **v0.3.0**，最新预发布 **v0.3.1-pre.1**）的中文纯静态单页网站。
 零构建、零依赖、零外部请求：没有 CDN、没有外链字体、没有统计脚本，全部相对路径，`file://` 可直接打开。
 页面里的界面图**全部是真实 Nori 前端（`apps/nori-ui/dist` + 插件 UI bundle）在本地 mock bridge 上渲染后截下来的真截图**，不是手绘示意图。
 
@@ -23,8 +23,8 @@ python3 -m http.server 8000
 
 | 文件 | 大小 | 作用 |
 | --- | --- | --- |
-| `index.html` | 约 54 KB | 整站唯一页面：语义化分区，全部内容与 10 张真实界面截图的 `<figure>`；文档索引、导航、首屏、页脚带真实 GitHub 外链 |
-| `assets/style.css` | 约 22 KB | 全部样式：深色单主题 token、字号层级、版心与章节节奏、截图卡片、外链按钮（`.pill-outline` / `.nav-ext` / `a.doc`）、响应式、`prefers-reduced-motion` 降级 |
+| `index.html` | 约 59 KB | 整站唯一页面：语义化分区，全部内容与 10 张真实界面截图的 `<figure>`；文档索引、导航、首屏、页脚带真实 GitHub 外链 |
+| `assets/style.css` | 约 23 KB | 全部样式：深色单主题 token、字号层级、版心与章节节奏、截图卡片、外链按钮（`.pill-outline` / `.nav-ext` / `a.doc`）、响应式、`prefers-reduced-motion` 降级 |
 | `assets/app.js` | 约 4.4 KB | 交互：滚动渐显（IntersectionObserver）、导航吸顶底色、目录高亮、代码块复制、锚点焦点转移 |
 | `assets/shots/` | 约 1.9 MB，10 张 PNG | 真实前端截图，见下表 |
 | `nori.png` | 1484 B | Nori 小图标（264×240），来自工程 `apps/nori-ui/public/nori.png`；用于 favicon、导航与页脚 |
@@ -48,7 +48,7 @@ python3 -m http.server 8000
 | `context-popover.png` | 642×686（原尺寸） | 输入框「上下文 78%」浮层六类明细 | `#interface` 界面（与欢迎页并排） |
 | `summary-dialog.png` | 1160×860（原尺寸） | 活动简介编辑窗（目标 / 进展 / 阻塞 / 下一步，81 / 2000） | `#interface` 界面（活动即会话下方） |
 
-## 页面章节（v9，沿用 v7.1 结构）
+## 页面章节（v10，沿用 v7.1 结构）
 
 1. `#top` 首屏：`一个回合，一份上下文。` + 定位说明 + 三枚 CTA（白胶囊「下载」→ releases/latest、描边「GitHub」→ 仓库、文字链「看它长什么样 →」）+ **真实前端截图 `activity-panel.png`**（1440 下 1120px 宽，eager 加载、`fetchpriority=high`）；顶栏右侧是 GitHub 与「下载」
 2. `#what` 两栏陈述：`薄到可以读完，也改得动。` / `五个 crate，两个应用。` + 四条量化事实（9 工具、11 钩子、6 个随包插件、1.5 s 热加载）+ v0.3.0 版本脚注
@@ -62,7 +62,7 @@ python3 -m http.server 8000
 10. `#desktop` 桌面版：`关掉浏览器，它还是个应用。` 单实例与进程树 / 默认插件随包与升级刷新 / 日志·外链·快捷键三栏；Python ≥ 3.9 + `NORI_PYTHON` + `POST /api/plugins/retry` 说明卡；发布矩阵（Linux / macOS / Windows）与 11 个安装包、ad-hoc 签名（v8 删掉了此处手绘的双窗示意，因为仓库里没有真实 Electron 窗口截图）
 11. `#interface` 界面一览：`每一件事，都在它该在的地方。` 真实截图 `diff-panel.png`、`welcome.png` + `context-popover.png`（并排）、`summary-dialog.png`；「活动，就是会话」接口清单
 12. `#start` 上手：`从源码，到 127.0.0.1:8787。` 六步命令（构建、链接插件、启动、Electron 桌面构建、Markdown 打包、示例依赖解析）+ 验证 6 条 + 命令行速览，全部带复制按钮
-13. `#docs` 文档索引：`README.md`、`docs/*.md` 七份、`docs/releases/` 下 v0.1 → v0.3.0 共 12 份（`v0.3.0.md` 高亮为当前正式版），20 个条目全部链到 GitHub `blob/main/…` 原文；下方一行插件目录链接（`plugins/{manager,providers,search,mcp,changes,markdown,prompts}` → `tree/main/plugins/…`）
+13. `#docs` 文档索引：`README.md`、`docs/*.md` 七份、`docs/releases/` 下 v0.1 → v0.3.1-pre.1 共 13 份（`v0.3.0.md` 高亮为当前 Latest 正式版，`v0.3.1-pre.1.md` 标注预发布、非 Latest），21 个条目全部链到 GitHub `blob/main/…` 原文；下方一行插件目录链接（`plugins/{manager,providers,search,mcp,changes,markdown,prompts}` → `tree/main/plugins/…`）
 14. 结尾 CTA：`熟悉的终端，新的编码代理。` + 页脚（品牌列下 GitHub / Releases 两个链接；素材来源、事实核对、关于本站）
 
 ## 视觉与交互（v7.1 设计语言，v8 截图）
@@ -78,7 +78,7 @@ python3 -m http.server 8000
 - **外链入口（v9）**：导航右上「GitHub」（内联 SVG octocat + 文字）与白胶囊「下载」；首屏白胶囊「下载」+ 描边按钮「GitHub」（`.pill-outline`）；文档 20 格整格可点（`a.doc`，hover 变亮、文件名后带淡色 ↗）；页脚 `GitHub` / `Releases`。全部 `target="_blank" rel="noopener"`，全文无 `href="#"` 占位。
 - **无外部请求**：样式、脚本、图片全在目录内；截图是 `assets/shots/` 下的本地 PNG，无 base64 大图、无内联 SVG、无 `data:` 图片；外链都是 `<a>`，加载页面时不会发出请求。
 
-## 验收实测（v9，Playwright Chromium，`python3 -m http.server 8931`）
+## 验收实测（v10，Playwright Chromium，`python3 -m http.server 8931`）
 
 | 项 | 1440×900 | 768×1024 | 390×844 |
 | --- | --- | --- | --- |
@@ -91,20 +91,31 @@ python3 -m http.server 8000
 | `.reveal` 未显示数 | 0 | 0 | 0 |
 | 工具卡数量 | 9 | 9 | 9 |
 | 首屏截图宽 / H1 | 1120px / 62px | 720px / 52px | 354px / 38px |
-| 文档索引链接 / 合格 | 20 / 20 | 20 / 20 | 20 / 20 |
-| 外链（`target=_blank rel=noopener`） | 33 / 33 | 33 / 33 | 33 / 33 |
-| 整页高度 | 约 23910px | 约 27754px | 约 30015px |
+| 文档索引链接 / 合格 | 21 / 21 | 21 / 21 | 21 / 21 |
+| 外链（`target=_blank rel=noopener`） | 36 / 36 | 36 / 36 | 36 / 36 |
+| 整页高度 | 约 24424px | 约 28189px | 约 30777px |
 
 - 整页截图平均饱和度（Pillow HSV，缩至 240px 宽，v≤0.08 像素忽略）：桌面 **0.024**、平板 **0.020**、手机 **0.011**，首屏 **0.036** —— 换成真实截图后略升，仍落在参考站 0.01–0.09 区间内。
 - `grep -c 'win win-a\|filewin\|win-mgr\|uiwin\|class="desks"\|chg-card\|mock-note' index.html` = **0**；`file://` 直接打开：12 张图全部 `naturalWidth > 0`、无报错、无外部请求、无横向滚动。
-- 外链：33 个 `<a href^="http">` 全部 `target="_blank" rel="noopener"`；`href="#"` = 0；20 个文档格 20 个都指向 `blob/main/…`；29 个唯一 URL 的 HTTP 状态为 200（28 个）或 302（`releases/latest`）。
+- 外链：36 个 `<a href^="http">` 全部 `target="_blank" rel="noopener"`；`href="#"` = 0；21 个文档格 21 个都指向 `blob/main/…`；31 个唯一 URL 的 HTTP 状态为 200 或 302（`releases/latest`）。
 - `prefers-reduced-motion: reduce`：`.reveal` 未显示数 0，`scroll-behavior: auto`，无报错。
-- 截图（交付时位于 `/tmp`）：`nori-v9-desktop.png` / `nori-v9-desktop-full.png`、`nori-v9-tablet.png` / `-full.png`、`nori-v9-mobile.png` / `-full.png`。
+- 截图（交付时位于 `/tmp`）：`nori-v10-desktop.png` / `nori-v10-desktop-full.png`、`nori-v10-tablet.png`、`nori-v10-mobile.png` / `nori-v10-mobile-full.png`。
 - v9 额外在 1024 与 901（导航分区链接仍显示的最窄两档）复测：无溢出、无重叠、无报错；768 与 390 下 `nav-cta` 靠右贴边（`ctaR` 748 / 370，`navR` 768 / 390）。
 
 ## 版本记录
 
-### v9（当前）——真实外链入口
+### v10（当前）——同步 Nori v0.3.1-pre.1（预发布）
+
+- **版本口径**：Latest 正式版仍是 **v0.3.0**，最新预发布是 **v0.3.1-pre.1**（GitHub 上 `isPrerelease: true`，UTC 2026-12-27 08:10；`releases/latest` 仍 302 → v0.3.0）。首屏 eyebrow 改为「v0.3.0 正式版 · v0.3.1-pre.1 预发布 · 插件优先的编码 Agent 运行时」；首屏副 CTA 下新增 `.hero-pre` 一行：「最新正式版 v0.3.0 · 预发布 v0.3.1-pre.1：provider presets、多模态 read、详细错误报告」，两个版本都链到 GitHub；`#what` 脚注列明 Latest / 预发布与插件版本（Manager 0.2.2、providers **0.2.0**、Markdown 0.2.1、changes 0.1.0、Search / MCP 0.1.0）；结尾 CTA 与页脚同步。
+- **文档章节**：新增 `docs/releases/v0.3.1-pre.1.md` → `blob/main/docs/releases/v0.3.1-pre.1.md`（`.doc-pre`，描述标注「预发布，非 Latest」）；`v0.3.0.md` 描述改为「当前 Latest 正式版」；`docs/context.md`、`errors.md`、`tools.md`、`runtime.md` 四条描述按新文档补上工具批次顺序、`reasoning` 回传、多行详细错误、图片 `read`、思考档位与 `reasoning_passthrough`、`models.dev` 目录。文档计数 20 → 21，外链 33 → 36。
+- **正文事实**：
+  - 工具：`read` 支持 PNG / JPEG / GIF / WebP 按当前模型输入模态作为图像附件插入上下文，读图必填 `context_reason`，模态未确认时乐观发送、明确不支持时返回清晰错误（`offset` / `limit` 仅文本）；`context_insert` 的 `items` 可带 `paths`（每项 1–8 张本地图片）。
+  - 上下文：`last_good` 只在模型调用接受请求后写入，回滚到的是真正被接受过的版本；同批工具结果始终连续排列，并行 `read` 图片产生的插入项排在整批 `tool` 结果之后，回合开始会把旧会话里夹在批次中间的非 `tool` 条目挪到整批之后自愈。
+  - 错误：脚注补充「错误串第一行是结论、往下是完整诊断（上游响应体、关键请求头、脱敏后的请求摘要、traceback）；界面默认只露第一行，可展开「详细信息」并一键复制完整错误，密钥与 base64 媒体展示前脱敏」。
+  - providers：卡片 `providers · 0.2.0`；预置服务商来自 `models.dev`（内置 138 个预设、离线回退缓存）；思考档位按模型目录原值原序保留（DeepSeek 的 `none` / `low` / `high` / `max`），支持 `variants` 与 `effort_source`（auto / manual）；Anthropic 预算 `none` 转禁用，其余 1024–32768 tokens；`reasoning_passthrough`（auto / on / off）控制 `reasoning_content` 回传；模型元数据按「手动 > 上游 `/models` > `models.dev`」补齐。
+- **未动**：10 张真实截图与 `assets/shots/`、`assets/app.js`、配色版式；新增 CSS 仅 8 行 `.hero-pre` + `a.doc.doc-pre`。
+
+### v9（历史）——真实外链入口
 
 - **仓库与发布页**：GitHub `https://github.com/wangyuahn/nori`（public，默认分支 `main`），最新 Release `https://github.com/wangyuahn/nori/releases/latest`（302 → v0.3.0）。所有外链 `target="_blank" rel="noopener"`，全文 `href="#"` 为 0。
 - **顶栏**：右侧新增「GitHub」（内联 octocat 图标 + 纯文字，12px 灰字）与「下载」（白底胶囊 `pill-sm` → releases/latest）；原「开始上手」胶囊改成导航分区链接「上手」→ `#start`；≤ 900px 隐藏分区链接，`nav-cta` 增加 `margin-left:auto` 保持靠右。
@@ -158,7 +169,7 @@ python3 -m http.server 8000
 
 - `README.md`（定位、开发版运行、桌面版与发布、验证命令）
 - `docs/core-api.md`、`docs/context.md`、`docs/errors.md`、`docs/tools.md`、`docs/plugin-api.md`、`docs/packages.md`、`docs/runtime.md`
-- `docs/releases/v0.1.md`、`v0.2.md`、`v0.2.1.md`、`v0.3.md`、`v0.3.0-pre.1.md`…`v0.3.0-pre.7.md`、`v0.3.0.md`
+- `docs/releases/v0.1.md`、`v0.2.md`、`v0.2.1.md`、`v0.3.md`、`v0.3.0-pre.1.md`…`v0.3.0-pre.7.md`、`v0.3.0.md`、`v0.3.1-pre.1.md`
 - `crates/`（`nori-core`、`nori-plugin`、`nori-pkg`、`nori-bridge`、`nori-cli`）与 `plugins/`（`manager`、`providers`、`mcp`、`search`、`markdown/package`、`changes`）、`examples/`
 - `plugins/manager/plugin.toml`（version 0.2.2）、`plugins/markdown/package/plugin.toml`（0.2.1）、`plugins/changes/plugin.toml`（0.1.0）
 - `apps/nori-ui/src/components/Conversation.tsx`（`nori-work.png` 的空活动欢迎区）、`apps/nori-ui/public/`（两张图片及尺寸）

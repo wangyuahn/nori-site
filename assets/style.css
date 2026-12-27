@@ -542,3 +542,13 @@ a.doc.doc-hl:hover>code{color:var(--green)}
   .doc-plug{justify-content:flex-start;text-align:left}
   .doc-plug a{margin-left:0;margin-right:12px}
 }
+
+/* ---------- v10：首屏预发布行 ---------- */
+.hero-pre{
+  margin-top:10px;font-size:13px;line-height:1.6;color:var(--fg-3);
+  max-width:760px;
+}
+.hero-pre a{color:var(--fg);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+.hero-pre a:hover{text-decoration-color:#fff}
+.hero-pre code{font-size:12px;color:var(--fg-2)}
+a.doc.doc-pre>code{color:var(--fg-2)}
