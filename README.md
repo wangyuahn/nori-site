@@ -63,4 +63,4 @@ python3 -m http.server 8012 --bind 127.0.0.1
 
 ## 发布备忘（静态资源缓存）
 
-当前线上静态资源版本为 `v20261228c`（v15.2 起：`.hl` 与分节细发线滚出视野立即无过渡复位、重进视野重播；v15.3 起首屏 H1 遮罩与首屏 `.hl` 改用原生 Web Animations API 驱动并处理 `pageshow` 往返缓存重播，解决导航切换偶发不播）。每次修改 CSS 或 JS 提交发布时，同步将文件名版本号 `assets/style.v<yyyymmdd><字母>` / `assets/app.v<yyyymmdd><字母>` 递增，并在 5 个 HTML 中更新对应引用（文件名版本化同时兼容线上缓存与 `file://` 直开；旧未带版本文件保留以免旧缓存 HTML 404）。
+当前线上静态资源版本为 `v20261228d`（v15.2 起：`.hl` 与分节细发线滚出视野立即无过渡复位、重进视野重播；v15.3 起首屏 H1 遮罩与首屏 `.hl` 改用原生 Web Animations API 驱动并处理 `pageshow` 往返缓存重播，解决导航切换偶发不播）。每次修改 CSS 或 JS 提交发布时，同步将文件名版本号 `assets/style.v<yyyymmdd><字母>` / `assets/app.v<yyyymmdd><字母>` 递增，并在 5 个 HTML 中更新对应引用（文件名版本化同时兼容线上缓存与 `file://` 直开；旧未带版本文件保留以免旧缓存 HTML 404）。
