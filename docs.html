@@ -9,6 +9,8 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/png" href="nori.png">
 <link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
+
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -51,15 +53,26 @@
 
 <section class="page-head">
   <div class="container">
-    <p class="eyebrow">上手与文档</p>
-    <h1>三分钟，跑起来。</h1>
-    <p class="page-sub">桌面安装包已内置后端和六个默认插件，下载即用；想从源码构建，只需 Rust、Node.js 和 Python ≥ 3.9（推荐 3.11+）。</p>
+    <div class="page-head-grid">
+      <div class="page-head-main">
+        <p class="eyebrow mono"><span class="sq-dot" aria-hidden="true"></span>GETTING STARTED · 上手与文档</p>
+    <h1><span class="line"><span class="line-in">三分钟，<span class="hl">跑起来</span>。</span></span></h1>
+        <p class="page-sub">桌面安装包已内置后端和六个默认插件，下载即用；想从源码构建，只需 Rust、Node.js 和 Python ≥ 3.9（推荐 3.11+）。</p>
     <a class="btn-green btn-lg" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">下载桌面版 v0.3.0</a>
+      </div>
+      <aside class="page-meta" aria-label="页面元信息">
+<div class="pm-row"><span>Latest 正式版</span><a href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">v0.3.0 ↗</a></div>
+        <div class="pm-row"><span>最新预发布</span><a href="https://github.com/wangyuahn/nori/releases/tag/v0.3.1-pre.2" target="_blank" rel="noopener">v0.3.1-pre.2 ↗</a></div>
+        <div class="pm-row"><span>构建依赖</span><strong>Rust · Node.js · Python</strong></div>
+        <div class="pm-row"><span>本地默认端口</span><strong>127.0.0.1:8787</strong></div>
+      </aside>
+    </div>
   </div>
 </section>
 
 <section class="section-tight">
   <div class="container">
+    <div class="rule" data-rule></div>
     <h2 class="sub-title">从源码运行</h2>
     <div class="qs-steps"><div class="qs-step"><h3>1. 构建后端与界面</h3><div class="codebox">
       <div class="codebox-bar"><span>sh</span><button type="button" class="copy-btn">复制</button></div>
@@ -81,6 +94,7 @@ npm --prefix apps/nori-ui ci &amp;&amp; npm --prefix apps/nori-ui run build</cod
 
 <section class="section-tight">
   <div class="container">
+    <div class="rule" data-rule></div>
     <h2 class="sub-title">桌面安装包与平台</h2>
     <div class="os-grid">
       <div class="os-item"><h3>macOS</h3><p>Apple Silicon 选 arm64.dmg，Intel 选 x64.dmg。未经苹果公证，首次打开在「隐私与安全性」点「仍要打开」，或执行 <code>xattr -cr /Applications/Nori.app</code>。</p></div>
@@ -92,6 +106,7 @@ npm --prefix apps/nori-ui ci &amp;&amp; npm --prefix apps/nori-ui run build</cod
 
 <section class="section-tight">
   <div class="container">
+    <div class="rule" data-rule></div>
     <h2 class="sub-title">版本说明</h2>
     <div class="rel-list">
       <a class="rel-item" href="https://github.com/wangyuahn/nori/releases/tag/v0.3.0" target="_blank" rel="noopener">
@@ -110,6 +125,7 @@ npm --prefix apps/nori-ui ci &amp;&amp; npm --prefix apps/nori-ui run build</cod
 
 <section class="section-tight">
   <div class="container">
+    <div class="rule" data-rule></div>
     <h2 class="sub-title">官方文档</h2>
     <div class="mini-docs"><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/README.md" target="_blank" rel="noopener"><h3>README 总览</h3><p>项目结构、快速运行与桌面打包说明</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/context.md" target="_blank" rel="noopener"><h3>上下文机制</h3><p>transcript.json、配对规则与回滚</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/core-api.md" target="_blank" rel="noopener"><h3>核心 API</h3><p>循环、工具、钩子与事件</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/tools.md" target="_blank" rel="noopener"><h3>内置工具</h3><p>九个工具的参数与默认值</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/errors.md" target="_blank" rel="noopener"><h3>错误处理</h3><p>重试、错误格式与恢复</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/runtime.md" target="_blank" rel="noopener"><h3>运行时与模型</h3><p>HTTP 接口、模型与插件配置</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/plugin-api.md" target="_blank" rel="noopener"><h3>插件开发</h3><p>清单、进程协议与界面扩展</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/packages.md" target="_blank" rel="noopener"><h3>包管理器</h3><p>源、依赖解析与热加载</p><span aria-hidden="true">↗</span></a></div>
   </div>

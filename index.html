@@ -9,6 +9,8 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/png" href="nori.png">
 <link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
+
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -52,18 +54,37 @@
 <!-- 1. Hero -->
 <section class="hero">
   <div class="container">
-    <a class="hero-badge" href="https://github.com/wangyuahn/nori/releases/tag/v0.3.0" target="_blank" rel="noopener">v0.3.0 正式版已发布<span class="sep">·</span>预发布 v0.3.1-pre.2 <span aria-hidden="true">↗</span></a>
-    <h1 class="hero-title"><span class="nb">薄内核，</span><span class="nb">强监督。</span></h1>
-    <p class="hero-sub">Rust 编写的插件优先编码 Agent 运行时。Manager 替你盯目标，上下文是一份能直接改的文件，其余能力都是可以拆换的插件。</p>
-    <div class="hero-cta">
-      <a class="btn-green btn-lg" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">下载 v0.3.0</a>
-      <a class="hero-gh-link" href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener">在 GitHub 查看源码 ↗</a>
+    <div class="hero-grid">
+      <div class="hero-left">
+        <p class="hero-meta mono"><span class="sq-dot" aria-hidden="true"></span>NORI RUNTIME / v0.3.0 · RUST <span class="meta-sep">/</span> <a class="meta-link" href="https://github.com/wangyuahn/nori/releases/tag/v0.3.1-pre.2" target="_blank" rel="noopener">PRE v0.3.1-pre.2 ↗</a></p>
+        <h1 class="hero-title">
+          <span class="line"><span class="line-in">薄内核，</span></span>
+          <span class="line"><span class="line-in"><span class="hl hl-hero">强监督</span>。</span></span>
+        </h1>
+        <p class="hero-sub">Rust 编写的插件优先编码 Agent 运行时。Manager 替你盯目标，上下文是一份能直接改的文件，其余能力都是可以拆换的插件。</p>
+        <div class="hero-cta">
+          <a class="btn-green btn-lg" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">下载 v0.3.0</a>
+          <a class="hero-gh-link" href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener">在 GitHub 查看源码 <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside class="hero-spec" aria-label="运行时规格摘录">
+        <div class="spec-head mono"><span>RUNTIME SPEC</span><span>摘录 · 非交互</span></div>
+        <dl class="spec-list">
+          <div class="spec-row"><dt>运行时</dt><dd>Rust 薄内核</dd></div>
+          <div class="spec-row"><dt>监督</dt><dd>Manager（可停用插件）</dd></div>
+          <div class="spec-row"><dt>上下文</dt><dd>transcript.json</dd></div>
+          <div class="spec-row"><dt>回滚</dt><dd>.state/transcript.last_good.json</dd></div>
+          <div class="spec-row"><dt>内置工具</dt><dd>9 个 · 支持同名替换</dd></div>
+          <div class="spec-row"><dt>扩展</dt><dd>插件热加载 · 1.5s 感知磁盘变更</dd></div>
+        </dl>
+        <div class="spec-foot mono"><span class="cursor" aria-hidden="true"></span><span>ready · nori serve</span></div>
+      </aside>
     </div>
     <figure class="shot hero-shot">
+      <div class="fig-bar mono"><span>FIG.01 — MANAGER 会话与活动面板</span><span class="fig-bar-r">activity-panel · 真实界面（演示数据）</span></div>
       <div class="shot-frame" data-zoom>
         <img src="assets/shots/activity-panel.png" alt="Nori 真实界面：活动面板同时呈现多条任务与后台命令的状态" width="2000" height="1250" loading="eager" fetchpriority="high" decoding="async">
       </div>
-      
     </figure>
   </div>
 </section>
@@ -71,6 +92,8 @@
 <!-- 2. 三个差异点 -->
 <section class="section">
   <div class="container">
+    <div class="rule" data-rule></div>
+    <div class="sec-kicker mono"><span>SEC.01 / 差异</span><span class="sec-kicker-note">三件事说清 Nori 的取舍</span></div>
     <div class="tri-cols">
       <div class="tri-col">
         <span class="num">01</span>
@@ -80,13 +103,13 @@
       </div>
       <div class="tri-col">
         <span class="num">02</span>
-        <h2>上下文就是一个文件，<br>改坏了退得回来</h2>
+        <h2>上下文<span class="hl">就是一个文件</span>，<br>改坏了退得回来</h2>
         <p>发给模型的内容原样保存在 transcript.json 里。你可以直接打开修改；写坏自动回滚到最后一次被模型接受的版本，被打断的调用自动补齐。</p>
         <a class="more-link" href="context.html">了解上下文与运行时 <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div class="tri-col">
         <span class="num">03</span>
-        <h2>一切皆插件，<br>能拆、能停、能换</h2>
+        <h2>一切皆插件，<br><span class="hl">能拆能换</span>、能停</h2>
         <p>模型接入、Markdown 渲染、MCP、搜索、改动卡片乃至 Manager 都是插件。用包管理器安装或链接本地目录，保存即热加载。</p>
         <a class="more-link" href="plugins.html">了解插件与包 <span class="arr" aria-hidden="true">→</span></a>
       </div>
@@ -97,18 +120,24 @@
 <!-- 3. 产品界面 -->
 <section class="section section-gallery">
   <div class="container">
+    <div class="rule" data-rule></div>
     <div class="section-head-row">
-      <h2 class="sec-title">它干活的样子。</h2>
-      
+      <div class="sec-head-left">
+        <p class="sec-kicker mono">SEC.02 / 界面</p>
+        <h2 class="sec-title">它干活的样子。</h2>
+      </div>
+      <div class="gallery-tabs-wrap">
         <div class="gallery-tabs" role="tablist" aria-label="切换界面截图">
           <button type="button" class="gallery-tab is-active" role="tab" aria-selected="true" data-src="assets/shots/manager-thread.png" data-title="Manager 替你推进多条任务" data-desc="Manager 会话：一次回复发起多次工具调用，子任务进展、来源活动与改动卡片集中呈现（演示数据）。">Manager 会话</button>
           <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-src="assets/shots/context-panel.png" data-title="上下文，就是能直接打开的文件" data-desc="上下文面板：直接查看和编辑 transcript.json，每一条注入与修改都有据可查（演示数据）。">上下文面板</button>
           <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-src="assets/shots/diff-panel.png" data-title="改了什么，逐行看清楚" data-desc="逐行 Diff：每轮修改的文件与增删行数清晰汇总，右侧面板直接对照前后代码（演示数据）。">逐行 Diff</button>
         </div>
+        <span class="tab-indicator" aria-hidden="true"></span>
+      </div>
     </div>
     
       <figure class="shot" id="gallery-figure">
-        <div class="shot-frame" data-zoom>
+        <div class="shot-frame" data-zoom id="gallery-stage">
           <img id="gallery-img" src="assets/shots/manager-thread.png" alt="Manager 会话截图：一次回复发起多次工具调用并展示子任务与改动卡片" width="2000" height="1250" loading="lazy" decoding="async">
         </div>
         <figcaption class="gallery-caption"><strong id="gallery-title">Manager 替你推进多条任务</strong><span id="gallery-desc">Manager 会话：一次回复发起多次工具调用，子任务进展、来源活动与改动卡片集中呈现（演示数据）。</span></figcaption>
@@ -119,6 +148,8 @@
 <!-- 4. 快速开始 + CTA -->
 <section class="section section-start">
   <div class="container">
+    <div class="rule" data-rule></div>
+    <div class="sec-kicker mono"><span>SEC.03 / 上手</span><span class="sec-kicker-note">源码构建或桌面安装包均可</span></div>
     <div class="start-grid">
       <div class="start-copy">
         <h2 class="sec-title">三分钟跑起来。</h2>

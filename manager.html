@@ -9,6 +9,8 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/png" href="nori.png">
 <link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
+
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -51,14 +53,25 @@
 
 <section class="page-head">
   <div class="container">
-    <p class="eyebrow">Manager · 0.2.2</p>
-    <h1>你只管说目标，<br>剩下的它来盯。</h1>
-    <p class="page-sub">Manager 是跑在普通 Task 活动之上的监督者：把活派给对应项目，核对证据、跟进返工，并维护跨任务的长期记忆。</p>
+    <div class="page-head-grid">
+      <div class="page-head-main">
+        <p class="eyebrow mono"><span class="sq-dot" aria-hidden="true"></span>PLUGIN / MANAGER · 监督者</p>
+    <h1><span class="line"><span class="line-in">你只管说目标，</span></span><span class="line"><span class="line-in">剩下的<span class="hl">它来盯</span>。</span></span></h1>
+        <p class="page-sub">Manager 是跑在普通 Task 活动之上的监督者：把活派给对应项目，核对证据、跟进返工，并维护跨任务的长期记忆。</p>
+      </div>
+      <aside class="page-meta" aria-label="页面元信息">
+<div class="pm-row"><span>插件版本</span><strong>Manager 0.2.2</strong></div>
+        <div class="pm-row"><span>Latest 正式版</span><a href="https://github.com/wangyuahn/nori/releases/tag/v0.3.0" target="_blank" rel="noopener">v0.3.0 ↗</a></div>
+        <div class="pm-row"><span>自主档位</span><strong>低 / 中 / 高</strong></div>
+        <div class="pm-row"><span>单次等待上限</span><strong>15 分钟</strong></div>
+      </aside>
+    </div>
   </div>
 </section>
 
 <section class="section-tight">
   <div class="container">
+    <div class="rule" data-rule></div>
     <figure class="shot">
       <div class="shot-frame" data-zoom>
         <img src="assets/shots/manager-thread.png" alt="Nori Manager 会话：一次回复发起多次工具调用推进多个任务" width="2000" height="1250" loading="lazy" decoding="async">
@@ -70,6 +83,7 @@
 
 <section class="section-tight">
   <div class="container">
+    <div class="rule" data-rule></div>
     <h2 class="sub-title">三档自主程度，决定何时把控制权交回给你。</h2>
     <div class="three-levels"><div class="level-card"><span class="lv-tag">低自主</span><h3>一次聚焦推进</h3><p>围绕已明确的意图做好一个批次并核对结果，然后把控制权交回你。方向分叉时带着事实和选项来问你。</p></div><div class="level-card"><span class="lv-tag">中自主</span><h3>目标内多轮纠偏</h3><p>收到第一批回复后继续核对差距、在原活动里跟进修正。只在目标达成、方向取舍或外部硬阻塞时回来找你。</p></div><div class="level-card"><span class="lv-tag">高自主</span><h3>跑完整个监督闭环</h3><p>代替你完成核对证据、追问修正、组织独立审查与复验。只有不可逆操作、越权事项或价值取舍才交给你拍板。</p></div></div>
     <p class="boundary-note">无论哪一档，不可逆或超出授权的操作都必须先经你确认。</p>
@@ -78,6 +92,7 @@
 
 <section class="section-tight">
   <div class="container">
+    <div class="rule" data-rule></div>
     <div class="four-points">
       <div class="point"><h3>严格动手边界</h3><p>项目目录里的任何改动都派给对应的 Task 活动执行，Manager 自己只做只读核对与协调。</p></div>
       <div class="point"><h3>停它，不连坐</h3><p>停止 Manager 只停它当前这一轮，不会取消已经派出去的 Task。随时可以取回结果。</p></div>
@@ -89,6 +104,7 @@
 
 <section class="section-tight">
   <div class="container">
+    <div class="rule" data-rule></div>
     <figure class="shot shot-narrow">
       <div class="shot-frame" data-zoom>
         <img src="assets/shots/summary-dialog.png" alt="Manager 整理上下文与长期记忆弹窗" width="1160" height="860" loading="lazy" decoding="async">

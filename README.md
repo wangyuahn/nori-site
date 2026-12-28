@@ -1,69 +1,62 @@
-# Nori 介绍站（v14 · 极简纯黑版）
+# Nori 介绍站（v15 · 编辑网格版）
 
-Nori（[wangyuahn/nori](https://github.com/wangyuahn/nori)）的官方静态介绍站。纯静态 HTML / CSS / JavaScript，零外部请求、零构建依赖，可直接双击打开 `index.html`（`file://`）或部署到任意静态托管（含 GitHub Pages，已含 `.nojekyll`）。
+Nori（[wangyuahn/nori](https://github.com/wangyuahn/nori)）官方静态介绍站。纯静态 HTML / CSS / JavaScript，零外部请求、零构建依赖，支持直接双击打开 `index.html`（`file://`）或部署到任意静态托管（含 GitHub Pages，已含 `.nojekyll`）。
 
 ## 本地预览
 
 ```bash
 python3 -m http.server 8012 --bind 127.0.0.1
-# 浏览器打开 http://127.0.0.1:8012/
+# 打开 http://127.0.0.1:8012/
 ```
 
-## 页面与结构
+## v15 设计语言：原创「技术规格单 / 编辑网格」
 
-全站纯黑单主题，参考 ZCode / TRAE 的克制气质：黑白灰主导 + 一颗干净亮绿（`#00d68f`）仅用于主下载按钮、少量链接与小标签；纯白粗体无衬线大标题；大留白；真实产品截图贴边铺满（`.shot-frame` 零内边距、透明背景、1px 细边、14px 圆角，无白边、无浅色底托、无光晕）。
+保留 v14 认可的内容量、纯黑单主题与克制区块结构，告别居中模板：
+- **非对称左右分栏首页首屏**（≥1024px 左 7.4 / 右 4.6）：左侧等宽 mono 元信息行（带 6px 绿方点）+ 左对齐两行超大白字「薄内核，」/「强监督。」+ 限宽 540px 副标 + 横排左对齐按钮组；右栏为**非卡片、非交互**的 `RUNTIME SPEC` mono 双列键值规格表（细发线上下收口，底部 `ready · nori serve` 与全页唯一一颗慢闪方块光标）。
+- 大图紧跟首屏网格（间隔 68px），上方带 mono 图注栏 `FIG.01 — MANAGER 会话与活动面板`；`.shot-frame` 保持 `padding:0`、透明底、`1px rgba(255,255,255,.09)` 细边、14px 圆角，零白边无浅色底托。
+- 分节统一编辑网格语言：横贯版心的 `1px` 细发线 + mono 编号标签（`SEC.01 / 差异` 等）+ 左对齐标题。
+- **4 个子页首屏**统一为左对齐页头（mono 小标签 + 左对齐大标题 + 限宽灰副标）+ 右侧 mono 元信息列（版本、参数、链接）。
 
-- **`index.html` 首页**（桌面 1440×900 实测高约 **3504px**，改前 v13 为 6644px）
-  1. 首屏 Hero：细边药丸版本徽章（v0.3.0 正式版 / v0.3.1-pre.2 预发布）→ 纯白粗体大标题「薄内核，强监督。」→ 灰副标 → 亮绿主 CTA「下载 v0.3.0」+ GitHub 文字链接 → 大面积留白后 1200px 版心 `activity-panel.png` 大图。
-  2. 三个差异点：01 你只管说目标，Manager 替你盯 / 02 上下文就是一个文件，改坏了退得回来 / 03 一切皆插件，能拆、能停、能换（细分割线三栏，各链向对应子页）。
-  3. 产品界面画廊：「它干活的样子。」+ Manager 会话 / 上下文面板 / 逐行 Diff 三个极简标签切换大图（`manager-thread.png` / `context-panel.png` / `diff-panel.png`），支持点击打开简单黑底灯箱。
-  4. 快速开始 + 极简 CTA：左「三分钟跑起来。」+ 下载按钮 + 阅读完整文档 → `docs.html`，右 `#111` 细边三行源码启动命令代码块（带复制按钮）。
-  - 页脚一行：Nori 标志 + GitHub / Releases / 文档 + 版本说明。
-- **`plugins.html` 插件与包**（约 **2825px**）：首屏标题 → `settings-plugins.png` 主图 + `settings-model.png` / `change-card.png` 双图 → 4 个纯排版要点（能装能卸、热加载 1.5s、关掉不影响核心、包管理）→ 4 条 GitHub 官方文档链接。
-- **`context.html` 上下文与运行时**（约 **2232px**）：首屏「上下文，就是一个文件。」→ `context-panel.png` 大图 → 4 个要点（原样落盘、自动回滚 last_good、自动补齐配对、九个工具可同名替换）→ 4 条文档链接。
-- **`manager.html` Manager**（约 **3238px**）：首屏 → `manager-thread.png` 大图 → 低/中/高三档自主**静态三栏文字卡**（不可交互切换器）→ 4 个要点 → `summary-dialog.png` 图 → 3 条文档链接。
-- **`docs.html` 上手与文档**（约 **2447px**）：源码三步运行命令代码块（带复制）+ 桌面版下载与 macOS / Windows / Linux 安装说明 + 版本说明（v0.3.0 Latest / v0.3.1-pre.2 pre）+ 8 篇官方文档简洁卡片。
+## 直角绿色重点字块 `.hl`
 
-## 色板
+- `border-radius: 0`、`padding: 0.04em 0.14em`、背景 `#00d68f`、文字 `#07140e`，方正锐利。
+- 用 `<span class="hl">` 通过 `::before` 承载绿底，配合「先白字、绿块从左向右刷过、同帧切为绿底黑字」的扫出动效。
+- **数量克制**：首页共 3 处（H1「强监督」、02 差异「就是一个文件」、03 差异「能拆能换」）；每个子页各 1 处（插件「整个换掉」、上下文「就是一个文件」、Manager「它来盯」、文档「跑起来」）。
+- **所有按钮 `border-radius` 与 v14 完全一致**（绿按钮 12px、顶栏白胶囊 999px、复制按钮 6px、菜单按钮 9px）。
 
-- 背景 `--bg: #0a0a0a`；面板 `#121212` / `#111111`（代码块）；边框 `rgba(255,255,255,0.08)` / 截图边 `rgba(255,255,255,0.09)`。
-- 文字：主 `#ffffff`，次 `#a1a1a1`，辅助 `#737373`。
-- 品牌绿 `--brand: #00d68f`（悬停 `#1ee3a0`），无渐变光晕、无绿色发光阴影、无绿底横幅/色块墙。顶栏「下载」为纯白胶囊按钮。
+## 点睛动画清单（全部只播一次，光标除外）
 
-## v14 移除清单
+| 动画 | 参数 | 触发 |
+| --- | --- | --- |
+| 首屏 H1 行遮罩升起 | `translateY(112%) → 0`，0.75s `cubic-bezier(.16,1,.3,1)`，两行错开 70ms | 页面加载一次 |
+| 副标 / 按钮 / 图注落定 | 位移 5px + 透明度，0.45s，错开 120~280ms | 页面加载一次 |
+| 首屏 `.hl` 绿底扫出显字 | `::before` `scaleX(0)→1` 0.45s `cubic-bezier(.2,.8,.2,1)`，延迟 0.42s 起，文字色在扫过后切换 | 页面加载一次 |
+| 下方 `.hl` 绿底扫出显字 | 同上，延迟 0 | IntersectionObserver `threshold:0.4` 各播一次 |
+| 右侧规格行逐行落位 | 透明度 + `translateY(4px)`，0.3s，每行错开 45ms（0.10s 起） | 页面加载一次，<0.7s 全部静止 |
+| 分节细发线生长 | `scaleX(0)→1`，0.8s `cubic-bezier(.2,.8,.2,1)`，origin left | IntersectionObserver 各一次 |
+| 画廊切换 | 图片纯 opacity 淡入 0.26s + 2px 指示条 `transform` 平移/伸缩 0.25s | 点击标签 |
+| 链接微反馈 | `→`/`↗` 右移 3px + 下划线 `scaleX` 0.2s；绿按钮 hover 仅 `brightness(1.06)` | hover |
 
-上下文模拟器、插件插槽线框玩具、Manager 低/中/高契约切换器、绿色跑马灯、顶部阅读进度条、首屏悬浮小卡片、绿底大色块与绿横幅、绿色胶囊标签海、3D 鼠标视差、光斑扫过、卡片鼠标聚光灯、磁吸按钮、数字滚动计数、clip-path 遮罩揭示动画、浅色主题与主题切换按钮、手册表墙与 tag 云/折叠档案。
+**安全与无障碍**：
+- HTML 默认完全可见；只有 JS 可用且非 reduced-motion 时才给根元素加 `.js.anim` 施加初始态，并强制 reflow 保证过渡启动。
+- 1.2s 兜底定时器确保任何环境下标题行与首屏内容全部落定可见。
+- `@media (prefers-reduced-motion: reduce)` 下不进入 `.anim`、关闭所有动画与过渡，所有 `.hl` 与发线立即呈现终态（绿底黑字、`scaleX(1)`）。
+- 无鼠标光晕、无聚光灯、无磁吸、无 3D 视差、无数字滚动、无跑马灯、无自动轮播、无滚动劫持、无发光阴影。
 
-动效仅保留按钮/链接颜色过渡、锚点平滑滚动（`prefers-reduced-motion` 下关闭）；所有内容默认直接可见，不随滚动忽隐忽现。
+## 页面与实测高度（1440×900）
 
-## `assets/app.js`（4.43 KB）仅保留 4 项轻交互
+- `index.html`：**3534px**（移动端 3669px）——Hero（非对称分栏 + 规格表 + FIG.01 大图）/ 01/02/03 三栏差异 / 画廊 / 三分钟跑起来 / 极简页脚。
+- `plugins.html`：**2813px**（移动端 2911px）。
+- `context.html`：**2328px**（移动端 2411px）。
+- `manager.html`：**3227px**（移动端 3449px）。
+- `docs.html`：**2434px**（移动端 3580px）。
 
-1. 移动端 `#menu-btn` 导航抽屉开关（Esc / 点击链接自动收起）。
-2. `.copy-btn` 代码块复制（含 `file://` 回退）。
-3. 首页画廊三个标签切换大图与图注。
-4. `.shot-frame[data-zoom]` 简单黑底大图灯箱（Esc / 点背景 / × 关闭）。
+## 色板与文件体积
 
-## 文件清单与体积对比
+- `--bg: #0a0a0a`、面板 `#121212`、代码块 `#111111`、边框 `rgba(255,255,255,.08)`、文字 `#ffffff` / `#a1a1a1` / `#737373`、品牌绿 `#00d68f`。
+- `assets/style.css`：22,335 B（目标 ≤24KB）；`assets/app.js`：7.3 KB（目标 ≤10KB，无第三方库，普通 `<script defer>`，`file://` 可运行）。
+- 保留 `assets/shots/` 10 张真实截图、`nori.png`、`nori-work.png`、`.nojekyll`。版本口径：Latest 正式版 `v0.3.0`、预发布 `v0.3.1-pre.2`。
 
-| 文件 | v13 体积 | v14 体积 |
-| --- | ---: | ---: |
-| `assets/style.css` | 70,815 B | 18,048 B |
-| `assets/app.js` | 55,363 B | 4,430 B |
-| `index.html` | 31,726 B | 9,775 B |
-| `plugins.html` | 32,730 B | 7,848 B |
-| `context.html` | 28,049 B | 7,144 B |
-| `manager.html` | 23,794 B | 8,134 B |
-| `docs.html` | 31,450 B | 9,315 B |
+## 验收摘要（Python Playwright Chromium）
 
-静态资源：保留 `assets/shots/` 下 10 张真实产品截图与 `nori.png`（favicon / 顶栏 / 页脚），`nori-work.png` 原样保留未删。`.nojekyll` 保留。
-
-## 验收结果（Python Playwright Chromium，1440×900 与 390×844）
-
-- 5 个页面在桌面与移动端 `scrollWidth == clientWidth`（横向溢出均为 0），`console.error` / `pageerror` / HTTP 404 均为 0，外部网络请求为 0。
-- `href="#"` 为 0，`target="_blank"` 外链全部带 `rel="noopener"`，站内相对链接与 `#main` 锚点全部有效，无隐藏失败内容。
-- 画廊切换、灯箱开关、复制按钮（反馈「已复制」）、移动端菜单开关均实测通过；`file://` 直接打开 `index.html` 正常、首屏大图加载成功、无报错。
-
-## 版本口径
-
-- GitHub Latest 正式版：`v0.3.0`（`releases/latest` 302 跳转至 `tag/v0.3.0`），全站主 CTA 指向 `https://github.com/wangyuahn/nori/releases/latest`。
-- 最新预发布 / 源码 `Cargo.toml` 版本：`v0.3.1-pre.2`。
+5 页 × 桌面/移动 `scrollWidth == clientWidth`、`console.error`/`pageerror`/404/外部请求均为 0、无 `href="#"`、内链与锚点全部有效；实测 `.hl` 扫出中段 `scaleX` 介于 0~1 且文字仍白、终态 `scaleX(1)` 且 `color: rgb(7,20,14)`；reduced-motion 立即终态；画廊第 2/3 标签正确换图且指示条位移更新；灯箱 Esc 可关；复制按钮反馈「已复制」。
