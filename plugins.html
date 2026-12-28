@@ -6,7 +6,7 @@
 <title>插件与包管理 — Nori</title>
 <meta name="description" content="Nori 插件体系：plugin.toml、进程插件与界面插槽、六个随包默认插件、热加载与 nori-pkg 包管理器。">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#101310">
+<meta name="theme-color" content="#090909">
 <link rel="icon" type="image/png" href="nori.png">
 <script>
 (function () {
@@ -19,7 +19,7 @@
     root.setAttribute('data-theme-pref', pref);
     root.classList.add('js');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', resolved === 'light' ? '#f6f3ec' : '#101310');
+    if (meta) meta.setAttribute('content', resolved === 'light' ? '#f5f5f5' : '#090909');
   } catch (e) {}
 })();
 </script>
@@ -76,7 +76,6 @@
 <main id="main">
 
 <section class="page-hero">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="container">
     <p class="kicker reveal-up">PLUGINS & PACKAGES</p>
     <h1 class="ph-title reveal-up">能拆，能停，<br>也能<em class="serif-accent">整个换掉</em>。</h1>
@@ -179,7 +178,7 @@ export function activate(host) {
                 </div>
                 <div class="ps-region ps-composer" data-region="composer">
                   <span class="ps-composer-core">输入消息…（核心输入框）</span>
-                  <span class="ps-composer-model" data-region-model><span class="ps-composer-model-text">plugin://providers/openai/gpt-5</span><b>↑</b></span>
+                  <span class="ps-composer-model" data-region-model><span class="ps-composer-model-text">plugin://providers/…</span><b>↑</b></span>
                 </div>
               </div>
               <div class="ps-region ps-panel" data-region="panel">
@@ -361,6 +360,18 @@ nori pkg verify</code></pre></div>
   </div>
 </section>
 
+<div class="container">
+    <div class="solid-banner">
+      <div class="sb-copy">
+        <p class="sb-kicker">BUILD YOUR OWN PLUGIN</p>
+        <h2>插件不是配件，<br>而是 Nori 的主要构成方式。</h2>
+      </div>
+      <div class="sb-actions">
+        <a class="btn sb-btn-black" href="docs.html#quickstart">从源码跑起来</a>
+        <a class="btn sb-btn-outline" href="https://github.com/wangyuahn/nori/blob/main/docs/plugin-api.md" target="_blank" rel="noopener">阅读插件 API 文档</a>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">

@@ -6,7 +6,7 @@
 <title>上手与文档 — Nori</title>
 <meta name="description" content="Nori 快速开始（源码与桌面安装包）、CLI 与环境变量速查、精选文档索引与版本说明（Latest v0.3.0 / 预发布 v0.3.1-pre.2）。">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#101310">
+<meta name="theme-color" content="#090909">
 <link rel="icon" type="image/png" href="nori.png">
 <script>
 (function () {
@@ -19,7 +19,7 @@
     root.setAttribute('data-theme-pref', pref);
     root.classList.add('js');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', resolved === 'light' ? '#f6f3ec' : '#101310');
+    if (meta) meta.setAttribute('content', resolved === 'light' ? '#f5f5f5' : '#090909');
   } catch (e) {}
 })();
 </script>
@@ -76,7 +76,6 @@
 <main id="main">
 
 <section class="page-hero">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="container">
     <p class="kicker reveal-up">GETTING STARTED & DOCS</p>
     <h1 class="ph-title reveal-up">从源码，<br>到 <em class="serif-accent">127.0.0.1:8787</em>。</h1>
@@ -250,6 +249,18 @@ nori pkg [--root DIR] &lt;command&gt;</code></pre></div>
   </div>
 </section>
 
+<div class="container">
+    <div class="solid-banner">
+      <div class="sb-copy">
+        <p class="sb-kicker">GET STARTED IN MINUTES</p>
+        <h2>桌面安装包内置全部六个默认插件，<br>下载即用。</h2>
+      </div>
+      <div class="sb-actions">
+        <a class="btn sb-btn-black" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">下载 v0.3.0 正式版</a>
+        <a class="btn sb-btn-outline" href="#quickstart">看源码四步构建</a>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">

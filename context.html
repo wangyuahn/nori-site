@@ -6,7 +6,7 @@
 <title>上下文与运行时 — Nori</title>
 <meta name="description" content="上下文就是 transcript.json：回合循环四步、工具配对自动修补、last_good 回滚与九个内置工具，附可交互上下文模拟器。">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#101310">
+<meta name="theme-color" content="#090909">
 <link rel="icon" type="image/png" href="nori.png">
 <script>
 (function () {
@@ -19,7 +19,7 @@
     root.setAttribute('data-theme-pref', pref);
     root.classList.add('js');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', resolved === 'light' ? '#f6f3ec' : '#101310');
+    if (meta) meta.setAttribute('content', resolved === 'light' ? '#f5f5f5' : '#090909');
   } catch (e) {}
 })();
 </script>
@@ -76,7 +76,6 @@
 <main id="main">
 
 <section class="page-hero">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="container">
     <p class="kicker reveal-up">CONTEXT & RUNTIME</p>
     <h1 class="ph-title reveal-up">上下文，<br>就是一个<em class="serif-accent">文件</em>。</h1>
@@ -294,6 +293,18 @@
   </div>
 </section>
 
+<div class="container">
+    <div class="solid-banner">
+      <div class="sb-copy">
+        <p class="sb-kicker">ONE FILE, ZERO BLACK BOX</p>
+        <h2>改坏了退得回来，<br>被打断也接得上。</h2>
+      </div>
+      <div class="sb-actions">
+        <a class="btn sb-btn-black" href="#demo">再玩一次上下文模拟器</a>
+        <a class="btn sb-btn-outline" href="docs.html">去上手文档</a>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">

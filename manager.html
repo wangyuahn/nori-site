@@ -6,7 +6,7 @@
 <title>Manager：替你盯目标的监督者 — Nori</title>
 <meta name="description" content="Manager 插件（0.2.2）：低/中/高三档自主契约、严格动手边界、停止不连坐、长窗口等待、跨任务记忆与规则引擎。">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#101310">
+<meta name="theme-color" content="#090909">
 <link rel="icon" type="image/png" href="nori.png">
 <script>
 (function () {
@@ -19,7 +19,7 @@
     root.setAttribute('data-theme-pref', pref);
     root.classList.add('js');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', resolved === 'light' ? '#f6f3ec' : '#101310');
+    if (meta) meta.setAttribute('content', resolved === 'light' ? '#f5f5f5' : '#090909');
   } catch (e) {}
 })();
 </script>
@@ -76,7 +76,6 @@
 <main id="main">
 
 <section class="page-hero">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="container">
     <p class="kicker reveal-up">MANAGER · 0.2.2</p>
     <h1 class="ph-title reveal-up">你只管说目标，<br>剩下的它来<em class="serif-accent">盯</em>。</h1>
@@ -227,6 +226,18 @@ def _(event, session):
   </div>
 </section>
 
+<div class="container">
+    <div class="solid-banner">
+      <div class="sb-copy">
+        <p class="sb-kicker">MANAGER 0.2.2 · 随桌面版内置</p>
+        <h2>你只管说目标，<br>剩下的它来盯。</h2>
+      </div>
+      <div class="sb-actions">
+        <a class="btn sb-btn-black" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">下载桌面版</a>
+        <a class="btn sb-btn-outline" href="docs.html#quickstart">从源码启用</a>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">

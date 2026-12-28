@@ -45,7 +45,7 @@
     var applyDom = function () {
       root.setAttribute('data-theme', resolved);
       root.setAttribute('data-theme-pref', pref);
-      if (themeMeta) themeMeta.setAttribute('content', resolved === 'light' ? '#f6f3ec' : '#101310');
+      if (themeMeta) themeMeta.setAttribute('content', resolved === 'light' ? '#f5f5f5' : '#090909');
       if (themeLabel) themeLabel.textContent = labelForPref(pref);
       if (themeBtn) {
         var text = pref === 'auto' ? '跟随系统' : (pref === 'light' ? '浅色' : '深色');
