@@ -17,7 +17,7 @@
     }, 60);
     setTimeout(function () {
       rootEl.classList.add('is-loaded');
-      if (heroHl) heroHl.classList.add('hl-done');
+      if (heroHl && heroHl.getBoundingClientRect().bottom > 0 && heroHl.getBoundingClientRect().top < window.innerHeight) heroHl.classList.add('hl-done');
     }, 1200);
   }
 
@@ -127,24 +127,66 @@
     });
   }
 
-  // 4. 滚入视野一次：.hl 绿底扫出 + 分节发线生长
-  var belowHls = Array.prototype.slice.call(doc.querySelectorAll('.hl:not(.hl-hero)'));
+  // 4. 滚入视野重播、完全出视野立即无过渡复位：.hl 绿底扫出 + 分节发线生长
+  var allHls = Array.prototype.slice.call(doc.querySelectorAll('.hl'));
   var rules = Array.prototype.slice.call(doc.querySelectorAll('[data-rule]'));
+
+  function playNow(el) {
+    var doneCls = el.classList.contains('hl') ? 'hl-done' : 'is-inview';
+    el.classList.remove('is-resetting');
+    el.classList.remove(doneCls);
+    void el.offsetWidth; // 强制 reflow：先无过渡回到初始态
+    el.classList.add(doneCls);
+  }
+
+  function resetNow(el) {
+    var doneCls = el.classList.contains('hl') ? 'hl-done' : 'is-inview';
+    el.classList.add('is-resetting'); // 关闭 transition
+    el.classList.remove(doneCls);     // 立即复位，不播反向动画
+    void el.offsetWidth;             // 固化复位状态
+  }
+
   if (reduceMotion || !('IntersectionObserver' in window)) {
-    belowHls.forEach(function (el) { el.classList.add('hl-done'); });
-    rules.forEach(function (el) { el.classList.add('is-inview'); });
+    allHls.forEach(function (el) { el.classList.remove('is-resetting'); el.classList.add('hl-done'); });
+    rules.forEach(function (el) { el.classList.remove('is-resetting'); el.classList.add('is-inview'); });
   } else {
+    var belowHls = allHls.filter(function (el) { return !el.classList.contains('hl-hero'); });
+    var tracked = belowHls.concat(rules);
+    tracked.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= window.innerHeight) resetNow(el);
+    });
+
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
         var el = entry.target;
-        if (el.classList.contains('hl')) el.classList.add('hl-done');
-        else el.classList.add('is-inview');
-        io.unobserve(el);
+        if (!entry.isIntersecting) {
+          resetNow(el);
+        } else if (entry.intersectionRatio >= 0.38) {
+          if (!el.classList.contains('is-inview') && !el.classList.contains('hl-done')) playNow(el);
+          else if (el.classList.contains('is-resetting')) playNow(el);
+        }
       });
-    }, { threshold: 0.4 });
-    belowHls.forEach(function (el) { io.observe(el); });
-    rules.forEach(function (el) { io.observe(el); });
+    }, { threshold: [0, 0.2, 0.4] });
+    tracked.forEach(function (el) { io.observe(el); });
+
+    // 首屏 .hl-hero：初次按原加载时间轴播放；真正离开过视口后回来重播
+    if (heroHl) {
+      var heroLeftView = false;
+      var heroIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) {
+            heroLeftView = true;
+            resetNow(heroHl);
+          } else if (heroLeftView) {
+            heroLeftView = false;
+            heroHl.style.setProperty('--hl-delay', '0s');
+            playNow(heroHl);
+          }
+        });
+      }, { threshold: [0, 0.4] });
+      heroIo.observe(heroHl);
+    }
   }
 
   // 5. 简单黑底大图灯箱
