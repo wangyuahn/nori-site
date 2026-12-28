@@ -42,7 +42,7 @@
 <section class="hero" id="top">
   <div class="wrap hero-wrap">
     <div class="hero-copy reveal">
-      <p class="eyebrow"><span class="dot dot-green" aria-hidden="true"></span>v0.3.0 正式版 · v0.3.1-pre.1 预发布 · 插件优先的编码 Agent 运行时</p>
+      <p class="eyebrow"><span class="dot dot-green" aria-hidden="true"></span>v0.3.0 正式版 · v0.3.1-pre.2 预发布 · 插件优先的编码 Agent 运行时</p>
       <h1>一个回合，<br>一份上下文。</h1>
       <p class="hero-lead">一个回合循环、一份可直接编辑的上下文文件、九个内置工具、可热加载插件，以及带依赖解析的包管理器。</p>
       <div class="hero-cta">
@@ -51,7 +51,7 @@
         <a class="tlink" href="#interface">看它长什么样 <span aria-hidden="true">→</span></a>
       </div>
       <p class="hero-meta">Rust · 五个 crate，两个应用 · 活动即会话 · 数据默认在 <code>~/.nori</code></p>
-      <p class="hero-pre">最新正式版 <a href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">v0.3.0</a> · 预发布 <a href="https://github.com/wangyuahn/nori/releases/tag/v0.3.1-pre.1" target="_blank" rel="noopener">v0.3.1-pre.1</a>：provider presets、多模态 <code>read</code>、详细错误报告</p>
+      <p class="hero-pre">最新正式版 <a href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">v0.3.0</a> · 预发布 <a href="https://github.com/wangyuahn/nori/releases/tag/v0.3.1-pre.2" target="_blank" rel="noopener">v0.3.1-pre.2</a>：上下文编辑器修复、provider presets、多模态 <code>read</code>、详细错误报告</p>
     </div>
 
     <figure class="shot shot-hero reveal">
@@ -80,7 +80,7 @@
     </div>
   </div>
   <div class="wrap">
-    <p class="footnote reveal">Latest 正式版为 <strong>v0.3.0</strong>（取代 v0.3.0-pre.1 至 pre.7）；最新预发布为 <strong>v0.3.1-pre.1</strong>。插件版本：Manager 0.2.2、providers 0.2.0、Markdown 0.2.1、changes 0.1.0、Search / MCP 0.1.0。除了 Markdown 是纯界面插件，其余默认插件都需要系统有 Python（≥ 3.9，推荐 3.11+）。</p>
+    <p class="footnote reveal">Latest 正式版为 <strong>v0.3.0</strong>（取代 v0.3.0-pre.1 至 pre.7）；最新预发布为 <strong>v0.3.1-pre.2</strong>。插件版本：Manager 0.2.2、providers 0.2.0、Markdown 0.2.1、changes 0.1.0、Search / MCP 0.1.0。除了 Markdown 是纯界面插件，其余默认插件都需要系统有 Python（≥ 3.9，推荐 3.11+）。</p>
   </div>
 </section>
 
@@ -167,6 +167,8 @@
         <p>同批工具结果始终连续排列：并行 <code>read</code> 图片产生的插入项排在整批 <code>tool</code> 结果之后；一轮开始时补齐缺失结果、把夹在批次中间的非 <code>tool</code> 条目挪到整批之后，旧会话随之自愈。</p>
       </div>
     </div>
+
+    <p class="footnote">界面里的上下文编辑器在 v0.3.1-pre.2 修好了两处问题：软换行时改用单个原生可见的 <code>&lt;textarea&gt;</code> 在同一个坐标系里渲染正文与光标，光标不再随长行错位，切换软换行也保留光标、选区与撤销栈；行号改为工具栏里实时更新的逻辑位置「第 X 行 · 第 Y 列」（选中时附字符数）。Backspace / Ctrl+Z 卡死源于行列计算反复读取 <code>textarea.value</code>（O(N²)），改为只读一次后，约 72 万字符时单次撤销从约 1.25 秒降到约 30 毫秒。</p>
 
     <p class="footnote">限流、超时、5xx 自动重试 2 次并遵守 <code>Retry-After</code>（≤ 30 秒）；400 / 422 不重试。API 错误统一为 <code>{error, kind}</code>，工具失败则变成一条 <code>is_error: true</code> 的结果，回合继续。错误串第一行是结论、往下是完整诊断（上游响应体、关键请求头、脱敏后的请求摘要、traceback）；界面默认只露第一行，可展开「详细信息」并一键复制完整错误，密钥与 base64 媒体在展示前脱敏。</p>
 
@@ -748,6 +750,10 @@ nori pkg [--root DIR] &lt;command&gt;
         <code>docs/releases/v0.3.0.md</code>
         <p>v0.3.0（当前 Latest 正式版，取代 pre.1–pre.7）：Manager 多轮自主监督与动态契约、默认插件随包分发且升级时刷新、Electron 桌面生命周期</p>
       </a>
+      <a class="doc doc-pre" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.1-pre.2.md" target="_blank" rel="noopener">
+        <code>docs/releases/v0.3.1-pre.2.md</code>
+        <p>v0.3.1-pre.2（预发布，非 Latest）：上下文编辑器修复——软换行光标错位（改用单个原生 <code>textarea</code>，行号改为实时「第 X 行 · 第 Y 列」）、Backspace / Ctrl+Z 卡死（约 72 万字符时单次撤销约 1.25 秒 → 约 30 毫秒）；其余同 pre.1</p>
+      </a>
       <a class="doc doc-pre" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.1-pre.1.md" target="_blank" rel="noopener">
         <code>docs/releases/v0.3.1-pre.1.md</code>
         <p>v0.3.1-pre.1（预发布，非 Latest）：provider presets 与原生 effort、<code>models.dev</code> 自动补齐、多模态 <code>read</code> 与并行工具批次 400 修复、<code>reasoning_content</code> 回传、可折叠的详细错误报告</p>
@@ -762,7 +768,7 @@ nori pkg [--root DIR] &lt;command&gt;
 <section class="section sec-end">
   <div class="wrap reveal">
     <h2 class="h-center h-end">熟悉的终端，<br>新的编码代理。</h2>
-    <p class="lead-center">插件优先，上下文透明。Nori 0.3.0 正式版已在仓库里，<br>v0.3.1-pre.1 预发布也已上线。</p>
+    <p class="lead-center">插件优先，上下文透明。Nori 0.3.0 正式版已在仓库里，<br>v0.3.1-pre.2 预发布也已上线。</p>
     <div class="end-cta">
       <a class="pill" href="#start">从源码跑起来</a>
       <a class="tlink" href="#docs">翻一遍文档 <span aria-hidden="true">→</span></a>
@@ -778,7 +784,7 @@ nori pkg [--root DIR] &lt;command&gt;
       <img src="nori.png" width="28" height="25" alt="">
       <div>
         <h4>Nori 介绍站</h4>
-        <p>插件优先的编码 Agent 运行时 · v0.3.0（Latest）· v0.3.1-pre.1（pre）</p>
+        <p>插件优先的编码 Agent 运行时 · v0.3.0（Latest）· v0.3.1-pre.2（pre）</p>
         <p class="foot-links"><a href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">Releases</a></p>
       </div>
     </div>

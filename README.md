@@ -1,6 +1,6 @@
-# Nori 介绍站 · v10
+# Nori 介绍站 · v11
 
-介绍 [Nori](../../nori-rust)（插件优先的编码 Agent 运行时，Rust 实现，Latest 正式版 **v0.3.0**，最新预发布 **v0.3.1-pre.1**）的中文纯静态单页网站。
+介绍 [Nori](../../nori-rust)（插件优先的编码 Agent 运行时，Rust 实现，Latest 正式版 **v0.3.0**，最新预发布 **v0.3.1-pre.2**）的中文纯静态单页网站。
 零构建、零依赖、零外部请求：没有 CDN、没有外链字体、没有统计脚本，全部相对路径，`file://` 可直接打开。
 页面里的界面图**全部是真实 Nori 前端（`apps/nori-ui/dist` + 插件 UI bundle）在本地 mock bridge 上渲染后截下来的真截图**，不是手绘示意图。
 
@@ -23,7 +23,7 @@ python3 -m http.server 8000
 
 | 文件 | 大小 | 作用 |
 | --- | --- | --- |
-| `index.html` | 约 59 KB | 整站唯一页面：语义化分区，全部内容与 10 张真实界面截图的 `<figure>`；文档索引、导航、首屏、页脚带真实 GitHub 外链 |
+| `index.html` | 约 60 KB | 整站唯一页面：语义化分区，全部内容与 10 张真实界面截图的 `<figure>`；文档索引、导航、首屏、页脚带真实 GitHub 外链 |
 | `assets/style.css` | 约 23 KB | 全部样式：深色单主题 token、字号层级、版心与章节节奏、截图卡片、外链按钮（`.pill-outline` / `.nav-ext` / `a.doc`）、响应式、`prefers-reduced-motion` 降级 |
 | `assets/app.js` | 约 4.4 KB | 交互：滚动渐显（IntersectionObserver）、导航吸顶底色、目录高亮、代码块复制、锚点焦点转移 |
 | `assets/shots/` | 约 1.9 MB，10 张 PNG | 真实前端截图，见下表 |
@@ -48,12 +48,12 @@ python3 -m http.server 8000
 | `context-popover.png` | 642×686（原尺寸） | 输入框「上下文 78%」浮层六类明细 | `#interface` 界面（与欢迎页并排） |
 | `summary-dialog.png` | 1160×860（原尺寸） | 活动简介编辑窗（目标 / 进展 / 阻塞 / 下一步，81 / 2000） | `#interface` 界面（活动即会话下方） |
 
-## 页面章节（v10，沿用 v7.1 结构）
+## 页面章节（v11，沿用 v7.1 结构）
 
 1. `#top` 首屏：`一个回合，一份上下文。` + 定位说明 + 三枚 CTA（白胶囊「下载」→ releases/latest、描边「GitHub」→ 仓库、文字链「看它长什么样 →」）+ **真实前端截图 `activity-panel.png`**（1440 下 1120px 宽，eager 加载、`fetchpriority=high`）；顶栏右侧是 GitHub 与「下载」
-2. `#what` 两栏陈述：`薄到可以读完，也改得动。` / `五个 crate，两个应用。` + 四条量化事实（9 工具、11 钩子、6 个随包插件、1.5 s 热加载）+ v0.3.0 版本脚注
+2. `#what` 两栏陈述：`薄到可以读完，也改得动。` / `五个 crate，两个应用。` + 四条量化事实（9 工具、11 钩子、6 个随包插件、1.5 s 热加载）+ 版本与插件脚注（Latest v0.3.0、最新预发布 v0.3.1-pre.2）
 3. `#architecture` 架构总览：`从界面到磁盘，每一层都在本机。` 四层堆叠图（界面 / 桥接 / 核心 / 插件），`nori-core`、`nori-plugin`、`nori-pkg`、`nori-bridge`、`nori-cli`、`apps/nori-ui`、`apps/nori-desktop`，以及 `nori-core` 可替换 trait 表
-4. `#context` 上下文文件：`上下文，就是一个文件。` 真实截图 `context-panel.png`（上下文文件面板）；恢复、`context_reason`、工具配对三栏；一个回合四步；错误与重试脚注
+4. `#context` 上下文文件：`上下文，就是一个文件。` 真实截图 `context-panel.png`（上下文文件面板）；恢复、`context_reason`、工具配对三栏；v0.3.1-pre.2 上下文编辑器修复脚注（单个原生 textarea 软换行、实时「第 X 行 · 第 Y 列」、Backspace / Ctrl+Z 卡死修复）；一个回合四步；错误与重试脚注
 5. `#tools` 九个内置工具：`bash`、`bash_background`、`wait`、`read`、`write`、`edit`、`grep`、`glob`、`context_insert`，各带作用与关键参数/默认值
 6. `#manager` Manager：`你只管说目标，剩下的它来盯。` 真实截图 `manager-thread.png`（Manager 会话与 4 次工具调用）；动手边界 / 停止不连坐 / 等待窗口三栏；11 个管理工具清单 + `prompts.json` / `rules.py` 示例
 7. `#plugins` 插件体系：`能拆，能停，也能整个换掉。` `plugin.toml`、进程插件行 JSON 协议、界面插件 host 与插槽、11 种钩子、热加载与 `POST /api/plugins/{id}/call`；真实截图 `settings-plugins.png`（设置 → 插件）
@@ -62,7 +62,7 @@ python3 -m http.server 8000
 10. `#desktop` 桌面版：`关掉浏览器，它还是个应用。` 单实例与进程树 / 默认插件随包与升级刷新 / 日志·外链·快捷键三栏；Python ≥ 3.9 + `NORI_PYTHON` + `POST /api/plugins/retry` 说明卡；发布矩阵（Linux / macOS / Windows）与 11 个安装包、ad-hoc 签名（v8 删掉了此处手绘的双窗示意，因为仓库里没有真实 Electron 窗口截图）
 11. `#interface` 界面一览：`每一件事，都在它该在的地方。` 真实截图 `diff-panel.png`、`welcome.png` + `context-popover.png`（并排）、`summary-dialog.png`；「活动，就是会话」接口清单
 12. `#start` 上手：`从源码，到 127.0.0.1:8787。` 六步命令（构建、链接插件、启动、Electron 桌面构建、Markdown 打包、示例依赖解析）+ 验证 6 条 + 命令行速览，全部带复制按钮
-13. `#docs` 文档索引：`README.md`、`docs/*.md` 七份、`docs/releases/` 下 v0.1 → v0.3.1-pre.1 共 13 份（`v0.3.0.md` 高亮为当前 Latest 正式版，`v0.3.1-pre.1.md` 标注预发布、非 Latest），21 个条目全部链到 GitHub `blob/main/…` 原文；下方一行插件目录链接（`plugins/{manager,providers,search,mcp,changes,markdown,prompts}` → `tree/main/plugins/…`）
+13. `#docs` 文档索引：`README.md`、`docs/*.md` 七份、`docs/releases/` 下 v0.1 → v0.3.1-pre.2 共 14 份（`v0.3.0.md` 高亮为当前 Latest 正式版，`v0.3.1-pre.2.md` 与 `v0.3.1-pre.1.md` 标注预发布、非 Latest，两枚预发布按版本从新到旧排列），22 个条目全部链到 GitHub `blob/main/…` 原文；下方一行插件目录链接（`plugins/{manager,providers,search,mcp,changes,markdown,prompts}` → `tree/main/plugins/…`）
 14. 结尾 CTA：`熟悉的终端，新的编码代理。` + 页脚（品牌列下 GitHub / Releases 两个链接；素材来源、事实核对、关于本站）
 
 ## 视觉与交互（v7.1 设计语言，v8 截图）
@@ -75,10 +75,10 @@ python3 -m http.server 8000
 - **交互（克制）**：滚动淡入（一次）、导航滚动后加半透明底、目录当前分区高亮、代码块复制（Clipboard API，失败回退 `execCommand`）、锚点跳转后焦点交给标题；无跑马灯、无浮签、无 3D 倾斜、无光标光晕、无粒子、无数字滚动、无滚动进度条。
 - **响应式**：断点 1080 / 900 / 600；1440 / 768 / 390 三档均 `scrollWidth == clientWidth`，无溢出、无重叠；窄屏卡片与分栏转单列，矩阵表在自身容器内横向滚动。
 - **无障碍**：`header/nav/main/section/footer` 语义标签、`aria-label`、每张截图都有描述性 `alt` 与 `<figcaption>`、`:focus-visible`、跳转链接；`prefers-reduced-motion: reduce` 下关闭过渡与渐显（内容直接可见），`scroll-behavior` 回落为 `auto`。
-- **外链入口（v9）**：导航右上「GitHub」（内联 SVG octocat + 文字）与白胶囊「下载」；首屏白胶囊「下载」+ 描边按钮「GitHub」（`.pill-outline`）；文档 20 格整格可点（`a.doc`，hover 变亮、文件名后带淡色 ↗）；页脚 `GitHub` / `Releases`。全部 `target="_blank" rel="noopener"`，全文无 `href="#"` 占位。
-- **无外部请求**：样式、脚本、图片全在目录内；截图是 `assets/shots/` 下的本地 PNG，无 base64 大图、无内联 SVG、无 `data:` 图片；外链都是 `<a>`，加载页面时不会发出请求。
+- **外链入口（v9）**：导航右上「GitHub」（内联 SVG octocat + 文字）与白胶囊「下载」；首屏白胶囊「下载」+ 描边按钮「GitHub」（`.pill-outline`）；文档 22 格整格可点（`a.doc`，hover 变亮、文件名后带淡色 ↗）；页脚 `GitHub` / `Releases`。全部 `target="_blank" rel="noopener"`，全文无 `href="#"` 占位。
+- **无外部请求**：样式、脚本、图片全在目录内；截图是 `assets/shots/` 下的本地 PNG，无 base64 大图、无 `data:` 图片（仅 GitHub 入口的 octocat 为内联 SVG）；外链都是 `<a>`，加载页面时不会发出请求。
 
-## 验收实测（v10，Playwright Chromium，`python3 -m http.server 8931`）
+## 验收实测（v11，Playwright Chromium，`python3 -m http.server 8931`）
 
 | 项 | 1440×900 | 768×1024 | 390×844 |
 | --- | --- | --- | --- |
@@ -91,20 +91,28 @@ python3 -m http.server 8000
 | `.reveal` 未显示数 | 0 | 0 | 0 |
 | 工具卡数量 | 9 | 9 | 9 |
 | 首屏截图宽 / H1 | 1120px / 62px | 720px / 52px | 354px / 38px |
-| 文档索引链接 / 合格 | 21 / 21 | 21 / 21 | 21 / 21 |
-| 外链（`target=_blank rel=noopener`） | 36 / 36 | 36 / 36 | 36 / 36 |
-| 整页高度 | 约 24424px | 约 28189px | 约 30777px |
+| 文档索引链接 / 合格 | 22 / 22 | 22 / 22 | 22 / 22 |
+| 外链（`target=_blank rel=noopener`） | 37 / 37 | 37 / 37 | 37 / 37 |
+| 整页高度 | 约 24522px | 约 28435px | 约 31119px |
 
-- 整页截图平均饱和度（Pillow HSV，缩至 240px 宽，v≤0.08 像素忽略）：桌面 **0.024**、平板 **0.020**、手机 **0.011**，首屏 **0.036** —— 换成真实截图后略升，仍落在参考站 0.01–0.09 区间内。
+- 配色与 10 张真实截图沿用 v10，v11 未改动 `assets/style.css`、`assets/app.js` 与 `assets/shots/`。
 - `grep -c 'win win-a\|filewin\|win-mgr\|uiwin\|class="desks"\|chg-card\|mock-note' index.html` = **0**；`file://` 直接打开：12 张图全部 `naturalWidth > 0`、无报错、无外部请求、无横向滚动。
-- 外链：36 个 `<a href^="http">` 全部 `target="_blank" rel="noopener"`；`href="#"` = 0；21 个文档格 21 个都指向 `blob/main/…`；31 个唯一 URL 的 HTTP 状态为 200 或 302（`releases/latest`）。
+- 外链：37 个 `<a href^="http">` 全部 `target="_blank" rel="noopener"`；`href="#"` = 0；22 个文档格 22 个都指向 `blob/main/…`；32 个唯一 URL 的 HTTP 状态为 31×200 + 1×302（`releases/latest` → v0.3.0）；新预发布 tag 与 `docs/releases/v0.3.1-pre.2.md` blob 均 200。
 - `prefers-reduced-motion: reduce`：`.reveal` 未显示数 0，`scroll-behavior: auto`，无报错。
-- 截图（交付时位于 `/tmp`）：`nori-v10-desktop.png` / `nori-v10-desktop-full.png`、`nori-v10-tablet.png`、`nori-v10-mobile.png` / `nori-v10-mobile-full.png`。
+- 截图（交付时位于 `/tmp`）：`nori-v11-desktop.png` / `nori-v11-desktop-full.png`、`nori-v11-tablet.png`、`nori-v11-mobile.png` / `nori-v11-mobile-full.png`。
+- 线上 grep 关键串：`v0.3.0 正式版 · v0.3.1-pre.2 预发布`、`releases/tag/v0.3.1-pre.2`、`docs/releases/v0.3.1-pre.2.md`（见 v11 版本记录）。
 - v9 额外在 1024 与 901（导航分区链接仍显示的最窄两档）复测：无溢出、无重叠、无报错；768 与 390 下 `nav-cta` 靠右贴边（`ctaR` 748 / 370，`navR` 768 / 390）。
 
 ## 版本记录
 
-### v10（当前）——同步 Nori v0.3.1-pre.1（预发布）
+### v11（当前）——同步 Nori v0.3.1-pre.2（预发布）
+
+- **版本口径**：Latest 正式版仍是 **v0.3.0**（`releases/latest` 仍 302 → v0.3.0）；最新预发布是 **v0.3.1-pre.2**（仓库 commit `ca89f41`，GitHub Release `prerelease: true`，published 2026-12-27T10:09:34Z；tag 与文档链接均 200）。首屏 eyebrow、`.hero-pre` 行、`#what` 脚注、结尾 CTA、页脚全部统一为 v0.3.1-pre.2；`releases/tag/...` 从 pre.1 改指 pre.2；`v0.3.1-pre.1` 仅保留在文档历史条目中。
+- **文档章节**：新增 `docs/releases/v0.3.1-pre.2.md` → `blob/main/docs/releases/v0.3.1-pre.2.md`（`.doc-pre`，标「预发布，非 Latest」），排在 `v0.3.1-pre.1.md` 之前（两枚预发布按版本从新到旧）；`v0.3.1-pre.1.md` 条目保留为历史预发布；文档计数 21 → 22，外链 36 → 37（唯一 URL 31 → 32）。
+- **上下文编辑器修复（新内容）**：`#context` 三栏下、错误脚注上方新增一条脚注：v0.3.1-pre.2 用单个原生可见 `<textarea>` 在同一坐标系渲染正文与光标，修复软换行时光标错位（切换软换行保留光标、选区与撤销栈），行号改为工具栏实时逻辑位置「第 X 行 · 第 Y 列」（选中时附字符数）；Backspace / Ctrl+Z 卡死源于行列计算反复读取 `textarea.value`（O(N²)），改为只读一次后，约 72 万字符时单次撤销从约 1.25 秒降到约 30 毫秒。pre.1 的其余内容不变。
+- **未动**：10 张真实截图与 `assets/shots/`、`assets/style.css`、`assets/app.js`、配色与版式；仅改 `index.html` 与 `README.md`。
+
+### v10（历史）——同步 Nori v0.3.1-pre.1（预发布）
 
 - **版本口径**：Latest 正式版仍是 **v0.3.0**，最新预发布是 **v0.3.1-pre.1**（GitHub 上 `isPrerelease: true`，UTC 2026-12-27 08:10；`releases/latest` 仍 302 → v0.3.0）。首屏 eyebrow 改为「v0.3.0 正式版 · v0.3.1-pre.1 预发布 · 插件优先的编码 Agent 运行时」；首屏副 CTA 下新增 `.hero-pre` 一行：「最新正式版 v0.3.0 · 预发布 v0.3.1-pre.1：provider presets、多模态 read、详细错误报告」，两个版本都链到 GitHub；`#what` 脚注列明 Latest / 预发布与插件版本（Manager 0.2.2、providers **0.2.0**、Markdown 0.2.1、changes 0.1.0、Search / MCP 0.1.0）；结尾 CTA 与页脚同步。
 - **文档章节**：新增 `docs/releases/v0.3.1-pre.1.md` → `blob/main/docs/releases/v0.3.1-pre.1.md`（`.doc-pre`，描述标注「预发布，非 Latest」）；`v0.3.0.md` 描述改为「当前 Latest 正式版」；`docs/context.md`、`errors.md`、`tools.md`、`runtime.md` 四条描述按新文档补上工具批次顺序、`reasoning` 回传、多行详细错误、图片 `read`、思考档位与 `reasoning_passthrough`、`models.dev` 目录。文档计数 20 → 21，外链 33 → 36。
@@ -169,7 +177,7 @@ python3 -m http.server 8000
 
 - `README.md`（定位、开发版运行、桌面版与发布、验证命令）
 - `docs/core-api.md`、`docs/context.md`、`docs/errors.md`、`docs/tools.md`、`docs/plugin-api.md`、`docs/packages.md`、`docs/runtime.md`
-- `docs/releases/v0.1.md`、`v0.2.md`、`v0.2.1.md`、`v0.3.md`、`v0.3.0-pre.1.md`…`v0.3.0-pre.7.md`、`v0.3.0.md`、`v0.3.1-pre.1.md`
+- `docs/releases/v0.1.md`、`v0.2.md`、`v0.2.1.md`、`v0.3.md`、`v0.3.0-pre.1.md`…`v0.3.0-pre.7.md`、`v0.3.0.md`、`v0.3.1-pre.1.md`、`v0.3.1-pre.2.md`（仓库 HEAD `ca89f41`）
 - `crates/`（`nori-core`、`nori-plugin`、`nori-pkg`、`nori-bridge`、`nori-cli`）与 `plugins/`（`manager`、`providers`、`mcp`、`search`、`markdown/package`、`changes`）、`examples/`
 - `plugins/manager/plugin.toml`（version 0.2.2）、`plugins/markdown/package/plugin.toml`（0.2.1）、`plugins/changes/plugin.toml`（0.1.0）
 - `apps/nori-ui/src/components/Conversation.tsx`（`nori-work.png` 的空活动欢迎区）、`apps/nori-ui/public/`（两张图片及尺寸）
@@ -178,8 +186,8 @@ python3 -m http.server 8000
 
 ## 取舍与未覆盖
 
-- 单页静态，未拆多页；文档索引只写仓库内相对文件名，不做指向仓库的绝对路径链接。
-- 不写任何仓库没有的数字或背书：没有下载量、Star 数、用户数、赞助商、ICP 备案号，也没有真实下载按钮（`#start` 的 CTA 指向本页上手章节）。
+- 单页静态，未拆多页；文档索引卡片显示仓库内相对文件名，链接指向 GitHub `blob/main/…` 原文。
+- 不写任何仓库没有的数字或背书：没有下载量、Star 数、用户数、赞助商、ICP 备案号；下载按钮指向 GitHub `releases/latest`（当前指向 v0.3.0），`#start` 的 CTA 指向本页上手章节。
 - 截图里的数据是演示数据（`promo/demo_data.py` 的 aurora 示例），组件与样式是真实前端；截图中出现的模型名（`claude-sonnet-4-5`、`gpt-5.2`、`kimi-k3`、`deepseek-v3.2`）、思考档位（关闭 / 极低 / 低 / 中 / 高 / 极高）与插件版本（Manager 0.2.2、Markdown 0.2.1 等）来自 `promo/demo_data.py` 与各 `plugin.toml`，页面正文的版本口径仍以仓库为准。
 - 桌面版一章没有真实 Electron 窗口截图，因此不配图，只用文字描述 macOS 红绿灯（`frame: true` + `hiddenInset`）与 Windows / Linux 无边框自绘控制。
 - 截图为 2x 拍摄后等比缩到 2000px（主图）/ 1400–1600px（设置与欢迎）/ 原尺寸（小窗与卡片），未做有损压缩以外的处理；站点总大小约 2.0 MB。
