@@ -60,3 +60,7 @@ python3 -m http.server 8012 --bind 127.0.0.1
 ## 验收摘要（Python Playwright Chromium）
 
 5 页 × 桌面/移动 `scrollWidth == clientWidth`、`console.error`/`pageerror`/404/外部请求均为 0、无 `href="#"`、内链与锚点全部有效；实测 `.hl` 扫出中段 `scaleX` 介于 0~1 且文字仍白、终态 `scaleX(1)` 且 `color: rgb(7,20,14)`；reduced-motion 立即终态；画廊第 2/3 标签正确换图且指示条位移更新；灯箱 Esc 可关；复制按钮反馈「已复制」。
+
+## 发布备忘（静态资源缓存）
+
+每次修改 CSS 或 JS 提交发布时，同步将文件名版本号 `assets/style.v<yyyymmdd><字母>` / `assets/app.v<yyyymmdd><字母>` 递增，并在 5 个 HTML 中更新对应引用（文件名版本化同时兼容线上缓存与 `file://` 直开；旧未带版本文件保留以免旧缓存 HTML 404）。
