@@ -101,7 +101,7 @@ pre code{background:none; padding:0; color:inherit}
 .sq-dot{display:inline-block; width:6px; height:6px; background:var(--brand); flex-shrink:0}
 .hero{padding:72px 0 0; text-align:left}
 .hero-grid{display:grid;
- grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);
+ grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);
  gap:clamp(40px,4.5vw,64px);
  align-items:end}
 .hero-meta{display:flex; flex-wrap:wrap; align-items:center; gap:10px;
@@ -109,7 +109,7 @@ pre code{background:none; padding:0; color:inherit}
  margin-bottom:30px}
 .meta-sep{color:#404040}
 .meta-link{color:var(--ink-2); transition:color 0.15s ease}
-.hero-title{font-size:clamp(42px,7.2vw,92px);
+.hero-title{font-size:clamp(76px,8.5vw,124px);
  font-weight:800;
  line-height:1.08;
  letter-spacing:-0.045em;
@@ -380,10 +380,13 @@ to{opacity:1}
 
 
 @media (max-width:960px){.hero{padding-top:48px}
-.hero-grid{grid-template-columns:1fr; gap:32px; align-items:start}
-.hero-spec{max-width:540px}
-.page-head-grid{grid-template-columns:1fr; gap:36px; align-items:start}
-.page-meta{max-width:540px}
+.hero-grid{grid-template-columns:minmax(0,1fr); gap:36px; align-items:start}
+.hero-title{font-size:clamp(52px,15.5vw,124px); margin-bottom:24px}
+.hero-spec{max-width:460px}
+.hero-spec .spec-row{font-size:11.5px; padding:7px 0}
+.page-head-grid{grid-template-columns:minmax(0,1fr); gap:36px; align-items:start}
+.page-head h1{font-size:clamp(27px,8.5vw,56px)}
+.page-meta{max-width:460px}
 }
 @media (max-width:1023px) and (min-width:961px){.hero{padding-top:56px}}
 
@@ -410,9 +413,10 @@ to{opacity:1}
 .hero-cta{gap:14px 20px; flex-wrap:wrap; align-items:center}
 .hero-cta .btn-green.btn-lg{padding:12px 24px; font-size:15px; min-width:0}
 .hero-gh-link{font-size:13.5px}
-.hero-spec{margin-top:0}
-.hero-spec .spec-row{font-size:11.5px; padding:8px 0}
-.hero-spec .spec-head{padding:11px 0 8px; font-size:10.5px}
+.hero-spec{margin-top:0; max-width:380px}
+.hero-spec .spec-row{font-size:11px; padding:6px 0}
+.hero-spec .spec-head{padding:10px 0 7px; font-size:10px}
+.hero-spec .spec-foot{padding:9px 0 6px; font-size:10.5px}
 .shot.hero-shot{margin-top:40px}
 .fig-bar{font-size:10.5px; flex-direction:column; align-items:flex-start; gap:4px}
 .section{padding-top:80px}
