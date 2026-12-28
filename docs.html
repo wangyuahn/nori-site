@@ -1,304 +1,137 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark" data-theme-pref="auto">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>上手与文档 — Nori</title>
-<meta name="description" content="Nori 快速开始（源码与桌面安装包）、CLI 与环境变量速查、精选文档索引与版本说明（Latest v0.3.0 / 预发布 v0.3.1-pre.2）。">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#090909">
+<meta name="description" content="Nori 下载安装、源码快速开始、版本说明与官方文档入口。">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/png" href="nori.png">
-<script>
-(function () {
-  try {
-    var s = localStorage.getItem('nori-theme');
-    var pref = s === 'light' || s === 'dark' || s === 'auto' ? s : 'auto';
-    var resolved = pref === 'auto' ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : pref;
-    var root = document.documentElement;
-    root.setAttribute('data-theme', resolved);
-    root.setAttribute('data-theme-pref', pref);
-    root.classList.add('js');
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', resolved === 'light' ? '#f5f5f5' : '#090909');
-  } catch (e) {}
-})();
-</script>
 <link rel="stylesheet" href="assets/style.css">
-
 </head>
-<body class="" data-page="docs.html">
+<body>
 <a class="skip" href="#main">跳到正文</a>
-<div class="page-progress" aria-hidden="true"><span id="page-progress-bar"></span></div>
-
-<header class="site-nav" id="nav">
+<header class="site-nav">
   <div class="nav-inner">
     <a class="brand" href="index.html" aria-label="Nori 首页">
-      <img src="nori.png" width="28" height="25" alt="">
-      <span class="brand-word">Nori</span>
-      <span class="brand-tag">v0.3.0</span>
+      <img src="nori.png" width="24" height="22" alt="">
+      <span>Nori</span>
     </a>
-    <nav class="nav-links" id="nav-links" aria-label="主导航">
-<a class="nav-link" href="index.html"><span>首页</span></a>
-<a class="nav-link" href="plugins.html"><span>插件与包</span></a>
-<a class="nav-link" href="context.html"><span>上下文与运行时</span></a>
-<a class="nav-link" href="manager.html"><span>Manager</span></a>
-<a class="nav-link is-current" href="docs.html" aria-current="page"><span>上手与文档</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="plugins.html">插件与包</a>
+      <a href="context.html">上下文与运行时</a>
+      <a href="manager.html">Manager</a>
+      <a href="docs.html" class="is-current" aria-current="page">上手与文档</a>
     </nav>
-    <div class="nav-actions">
-      <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换主题（当前跟随系统）" title="切换主题：浅色 / 深色 / 跟随系统">
-        <span class="theme-ico" aria-hidden="true">
-          <svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </span>
-        <span class="theme-label" id="theme-label">自动</span>
-      </button>
-      <a class="nav-gh" href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener" aria-label="GitHub 仓库（新窗口打开）"><svg class="ico-gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.120 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
-      <a class="btn btn-primary btn-sm magnetic" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener"><span>下载</span></a>
-      <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="打开菜单">
-        <span></span><span></span><span></span>
+    <div class="nav-right">
+      <a class="nav-gh" href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <a class="btn-white btn-sm" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">下载</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="打开导航菜单">
+        <span></span><span></span>
       </button>
     </div>
   </div>
-  <div class="mobile-drawer" id="mobile-drawer" hidden>
-    <nav class="drawer-links" aria-label="移动端导航">
-<a class="nav-link" href="index.html"><span>首页</span></a>
-<a class="nav-link" href="plugins.html"><span>插件与包</span></a>
-<a class="nav-link" href="context.html"><span>上下文与运行时</span></a>
-<a class="nav-link" href="manager.html"><span>Manager</span></a>
-<a class="nav-link is-current" href="docs.html" aria-current="page"><span>上手与文档</span></a>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <nav aria-label="移动端导航">
+      <a href="index.html">首页</a>
+      <a href="plugins.html">插件与包</a>
+      <a href="context.html">上下文与运行时</a>
+      <a href="manager.html">Manager</a>
+      <a href="docs.html" class="is-current" aria-current="page">上手与文档</a>
     </nav>
-    <div class="drawer-foot">
-      <a class="btn btn-ghost" href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener"><svg class="ico-gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.120 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub 仓库</span><svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-      <a class="btn btn-primary" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener"><span>下载 v0.3.0 正式版</span></a>
+    <div class="mobile-nav-acts">
+      <a class="m-link" href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      <a class="btn-white" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">下载 v0.3.0 正式版</a>
     </div>
   </div>
 </header>
 <main id="main">
 
-<section class="page-hero">
+<section class="page-head">
   <div class="container">
-    <p class="kicker reveal-up">GETTING STARTED & DOCS</p>
-    <h1 class="ph-title reveal-up">从源码，<br>到 <em class="serif-accent">127.0.0.1:8787</em>。</h1>
-    <p class="ph-lead reveal-up">Nori 有浏览器版（本地 nori serve + Web UI）和桌面版（自带 Chromium 的 Electron，内嵌 nori 后端）两种形态，共用同一个 ~/.nori 数据目录。这一页收拢安装、命令行速查、精选文档与发布说明。</p>
-    <div class="ph-meta"><a class="pill-tag pill-link" href="#quickstart">快速开始</a><a class="pill-tag pill-link" href="#desktop">桌面安装包</a><a class="pill-tag pill-link" href="#cli">CLI 速查</a><a class="pill-tag pill-link" href="#doc-index">文档索引</a><a class="pill-tag pill-link" href="#releases">版本说明</a></div>
+    <p class="eyebrow">上手与文档</p>
+    <h1>三分钟，跑起来。</h1>
+    <p class="page-sub">桌面安装包已内置后端和六个默认插件，下载即用；想从源码构建，只需 Rust、Node.js 和 Python ≥ 3.9（推荐 3.11+）。</p>
+    <a class="btn-green btn-lg" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">下载桌面版 v0.3.0</a>
   </div>
 </section>
 
-<section class="section" id="quickstart">
+<section class="section-tight">
   <div class="container">
-    <div class="section-head split-head reveal-up">
-      <h2 class="h-display-sm">源码构建，四步跑起来。</h2>
-      <p class="head-note">命令原样取自仓库 README「运行（开发版）」。需要 Rust ≥ 1.85、Node.js，以及 Python ≥ 3.9（推荐 3.11+，Markdown 插件除外）。</p>
-    </div>
-    <div class="steps-grid">
-      <div class="step-card reveal-up"><span class="step-n">STEP 01</span><h3>克隆并构建后端与界面</h3>
-        <div class="codewrap"><div class="cb-bar"><span class="cb-lang">sh</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre><code>git clone https://github.com/wangyuahn/nori.git
-cd nori
-cargo build -p nori-cli
-npm --prefix apps/nori-ui ci &amp;&amp; npm --prefix apps/nori-ui run build</code></pre></div>
-      </div>
-      <div class="step-card reveal-up"><span class="step-n">STEP 02</span><h3>按需链接默认插件</h3>
-        <div class="codewrap"><div class="cb-bar"><span class="cb-lang">sh</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre><code>./target/debug/nori pkg link ./plugins/manager
+    <h2 class="sub-title">从源码运行</h2>
+    <div class="qs-steps"><div class="qs-step"><h3>1. 构建后端与界面</h3><div class="codebox">
+      <div class="codebox-bar"><span>sh</span><button type="button" class="copy-btn">复制</button></div>
+      <pre><code>cargo build -p nori-cli
+npm --prefix apps/nori-ui ci &amp;&amp; npm --prefix apps/nori-ui run build</code></pre>
+    </div></div><div class="qs-step"><h3>2. 按需链接默认插件</h3><div class="codebox">
+      <div class="codebox-bar"><span>sh</span><button type="button" class="copy-btn">复制</button></div>
+      <pre><code>./target/debug/nori pkg link ./plugins/manager
 ./target/debug/nori pkg link ./plugins/providers
-./target/debug/nori pkg link ./plugins/search
-./target/debug/nori pkg link ./plugins/mcp
-./target/debug/nori pkg link ./plugins/changes
-./target/debug/nori pkg link ./plugins/markdown/package</code></pre></div>
-        <p class="tiny-note">使用自定义 <code>NORI_HOME</code> 时，链接和启动必须用同一个 <code>NORI_HOME</code>。</p>
-      </div>
-      <div class="step-card reveal-up"><span class="step-n">STEP 03</span><h3>启动本地服务</h3>
-        <div class="codewrap"><div class="cb-bar"><span class="cb-lang">sh</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre><code>./target/debug/nori serve --static apps/nori-ui/dist
-
-# 或者不启用 providers 时，用环境变量指定模型：
-# NORI_API_BASE=https://api.example.com/v1 \
-# NORI_API_KEY=... NORI_MODEL=... \
-# ./target/debug/nori serve --static apps/nori-ui/dist</code></pre></div>
-        <p class="tiny-note">打开 <code>http://127.0.0.1:8787</code>。启用 providers 后直接在「设置 → 模型服务商」添加 Key，再为 Task 与 Manager 分别选默认模型。</p>
-      </div>
-      <div class="step-card reveal-up"><span class="step-n">STEP 04</span><h3>跑一遍测试与检查</h3>
-        <div class="codewrap"><div class="cb-bar"><span class="cb-lang">sh</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre><code>cargo test --workspace
-python3 plugins/test_integration.py
-python3 plugins/test_providers.py
-cargo clippy --workspace --all-targets -- -D warnings
-cd apps/nori-ui &amp;&amp; npm run build
-npm --prefix plugins/markdown test</code></pre></div>
-        <p class="tiny-note">UI 插件源码打包：<code>node apps/nori-ui/scripts/build-ui-plugin.mjs &lt;入口&gt; &lt;输出&gt;</code>；Markdown 插件改完执行 <code>npm --prefix plugins/markdown run build</code>（初次先 <code>ci</code>）。</p>
-      </div>
-    </div>
+# search / mcp / changes / markdown/package 同理</code></pre>
+    </div></div><div class="qs-step"><h3>3. 启动并打开浏览器</h3><div class="codebox">
+      <div class="codebox-bar"><span>sh</span><button type="button" class="copy-btn">复制</button></div>
+      <pre><code>./target/debug/nori serve --static apps/nori-ui/dist
+# 浏览器打开 http://127.0.0.1:8787</code></pre>
+    </div></div></div>
+    <p class="muted-note">启用 providers 后可直接在「设置 → 模型服务商」里粘贴 API Key；不使用 providers 时，通过环境变量 <code>NORI_API_BASE</code>、<code>NORI_API_KEY</code>、<code>NORI_MODEL</code> 指定模型。</p>
   </div>
 </section>
 
-<section class="section section-alt" id="desktop">
+<section class="section-tight">
   <div class="container">
-    <div class="section-head split-head reveal-up">
-      <h2 class="h-display-sm">桌面版：关掉浏览器，<br>它还是个应用。</h2>
-      <p class="head-note">Electron 自带 Chromium 与对应平台的 <code>nori</code> 后端二进制，不依赖系统 WebKitGTK 或 Chrome。macOS 用 <code>hiddenInset</code> 原生红绿灯，Windows / Linux 无边框自绘。</p>
-    </div>
-    <div class="dl-table-wrap reveal-up">
-      <table class="dl-table">
-        <thead><tr><th>平台</th><th>架构与下载格式</th><th>首次打开提示</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Linux</strong></td><td>x86_64 / ARM64：<strong>AppImage · deb · rpm</strong></td><td>直接运行；自带后端与默认插件</td></tr>
-          <tr><td><strong>macOS</strong></td><td>Apple Silicon 选 <code>-arm64.dmg</code>；Intel 选 <code>-x64.dmg</code></td><td>ad-hoc 签名未公证：在「系统设置 → 隐私与安全性」点「仍要打开」，或执行 <code>xattr -cr /Applications/Nori.app</code></td></tr>
-          <tr><td><strong>Windows</strong></td><td>x86_64：<strong>NSIS .exe + .msi</strong>；ARM64：仅 NSIS <code>-arm64.exe</code></td><td>未签名，SmartScreen 点「更多信息 → 仍要运行」</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="cta-row reveal-up">
-      <a class="btn btn-primary magnetic" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener"><span>前往 Releases 下载</span><svg class="ico-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      <a class="btn btn-ghost" href="https://github.com/wangyuahn/nori/releases" target="_blank" rel="noopener">查看全部安装包<svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-    </div>
-    <div class="desk-notes reveal-up">
-      <p><strong>桌面版细节：</strong>单实例锁避免重复窗口；启动时随机选空闲回环端口拉起后端并等 <code>/api/health</code>（最多 30 秒），退出连同 Python 插件子进程整棵进程树收掉。后端日志写 <code>&lt;NORI_HOME&gt;/logs/server.log</code>（超 5 MB 轮转为 <code>.1</code>）。外链只放行 <code>https</code> / <code>http</code> / <code>mailto</code>，打包版去掉 Reload / DevTools 菜单并屏蔽 Ctrl/Cmd+R、F5。</p>
-      <p><strong>本地自己打桌面包：</strong><code>cd apps/nori-ui && npm ci && npm run build</code> → <code>cargo build --release -p nori-cli</code> → 把 <code>target/release/nori</code> 拷到 <code>apps/nori-desktop/server/nori</code>（Windows 为 <code>nori.exe</code>）→ <code>cd apps/nori-desktop && npm ci && npx electron-builder --linux</code>（macOS 用 <code>--mac</code>，Windows 用 <code>--win</code>）。快速调试可 <code>npm start</code>。桌面窗口默认在用户主目录运行工具，可用 <code>NORI_WORKSPACE</code> 指定工作区。</p>
+    <h2 class="sub-title">桌面安装包与平台</h2>
+    <div class="os-grid">
+      <div class="os-item"><h3>macOS</h3><p>Apple Silicon 选 arm64.dmg，Intel 选 x64.dmg。未经苹果公证，首次打开在「隐私与安全性」点「仍要打开」，或执行 <code>xattr -cr /Applications/Nori.app</code>。</p></div>
+      <div class="os-item"><h3>Windows</h3><p>x64 提供 NSIS .exe 与 .msi，ARM64 提供 NSIS .exe。SmartScreen 提示时点「更多信息 → 仍要运行」。</p></div>
+      <div class="os-item"><h3>Linux</h3><p>x86_64 与 ARM64 均提供 AppImage、deb、rpm。自带 Chromium，不依赖系统 WebKitGTK。</p></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="cli">
+<section class="section-tight">
   <div class="container">
-    <div class="section-head split-head reveal-up">
-      <h2 class="h-display-sm">命令行与环境变量速查。</h2>
-      <p class="head-note">CLI 只有两个顶层子命令：<code>nori serve</code> 与 <code>nori pkg</code>（<code>-h</code> / <code>--help</code> / <code>help</code> 查看帮助）。</p>
-    </div>
-    <div class="cli-grid">
-      <div class="reveal-up">
-        <div class="codewrap"><div class="cb-bar"><span class="cb-name">USAGE</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre><code>nori serve [--root DIR] [--workspace DIR] [--port N] [--static DIR]
-nori pkg [--root DIR] &lt;command&gt;</code></pre></div>
-        <ul class="clean-list mt-16">
-          <li><code>serve</code> 默认端口 <code>8787</code>（可被 <code>NORI_PORT</code> 或 <code>--port</code> 覆盖），<code>--root</code> 指定数据根目录（默认 <code>NORI_HOME</code> 或 <code>~/.nori</code>），<code>--workspace</code> 默认当前目录，<code>--static</code> 指定前端 dist（也可用环境变量 <code>NORI_STATIC</code>）。</li>
-          <li><code>nori pkg</code> 子命令：<code>init</code>、<code>registry list / add / remove</code>、<code>search</code>、<code>info</code>、<code>install SPEC...</code>、<code>remove</code>、<code>update</code>、<code>list</code>、<code>enable</code> / <code>disable</code>、<code>link DIR</code>、<code>verify</code>（每次只收一个 DIR）。</li>
-        </ul>
-      </div>
-      <div class="reveal-up">
-        <div class="tbl-card">
-          <table class="kv-table">
-            <thead><tr><th>环境变量</th><th>作用</th></tr></thead>
-            <tbody>
-              <tr><td><code>NORI_HOME</code></td><td>数据目录（默认 <code>~/.nori</code>），会话、包、日志、插件数据都在这里</td></tr>
-              <tr><td><code>NORI_API_BASE</code> / <code>NORI_API_KEY</code> / <code>NORI_MODEL</code></td><td>内置 OpenAI 兼容模型的地址、密钥与模型名（不用 providers 时用）</td></tr>
-              <tr><td><code>NORI_PORT</code> / <code>NORI_STATIC</code></td><td><code>serve</code> 的默认监听端口与前端静态目录</td></tr>
-              <tr><td><code>NORI_WORKSPACE</code></td><td>桌面版工具默认工作目录（窗口本身无工作目录）</td></tr>
-              <tr><td><code>NORI_PYTHON</code></td><td>指定 Python 解释器路径（默认自动探测 ≥ 3.9 并跳过商店桩）</td></tr>
-              <tr><td><code>NORI_INPUT_MODALITIES</code></td><td>如 <code>text,image</code>，为环境变量模型显式声明支持的输入模态</td></tr>
-              <tr><td><code>NORI_MCP_CONFIG</code></td><td>MCP 配置文件路径（默认 <code>NORI_HOME/plugin-data/mcp/servers.json</code>）</td></tr>
-              <tr><td><code>NORI_SEARXNG_URL</code></td><td>Search 插件改用自建 SearXNG（需开启 JSON 输出）</td></tr>
-              <tr><td><code>NORI_RETURN_REASONING</code></td><td><code>=1</code> 时让内置 OpenAI 兼容客户端回传 <code>reasoning_content</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+    <h2 class="sub-title">版本说明</h2>
+    <div class="rel-list">
+      <a class="rel-item" href="https://github.com/wangyuahn/nori/releases/tag/v0.3.0" target="_blank" rel="noopener">
+        <div class="rel-name">v0.3.0 <span class="rel-tag">Latest 正式版</span></div>
+        <p>Electron 桌面版、Manager 多轮监督与自主契约、默认插件随包分发。</p>
+        <span class="doc-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="rel-item" href="https://github.com/wangyuahn/nori/releases/tag/v0.3.1-pre.2" target="_blank" rel="noopener">
+        <div class="rel-name">v0.3.1-pre.2 <span class="rel-tag is-pre">最新预发布</span></div>
+        <p>模型预设与思考档位优化、多模态读图、上下文编辑器体验修复。</p>
+        <span class="doc-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="section section-alt" id="doc-index">
+<section class="section-tight">
   <div class="container">
-    <div class="section-head split-head reveal-up">
-      <h2 class="h-display-sm">精选文档，按你要做的事找。</h2>
-      <p class="head-note">不再平铺一面链接墙：想懂概念看核心指南，想写插件进专题区，想找历史看版本档案。全部指向 GitHub 仓库 main 分支的真实文件。</p>
-    </div>
-    <h3 class="group-subtitle">核心与机制（8 篇）</h3>
-    <div class="doc-grid4"><a class="doc-card spot-card" href="https://github.com/wangyuahn/nori/blob/main/README.md" target="_blank" rel="noopener"><span class="doc-file">README.md</span><h3>README · 总览</h3><p>项目结构、运行步骤、桌面包矩阵与发布说明</p><svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-<a class="doc-card spot-card" href="https://github.com/wangyuahn/nori/blob/main/docs/context.md" target="_blank" rel="noopener"><span class="doc-file">docs/context.md</span><h3>上下文</h3><p>transcript.json 格式、配对不变量、last_good 回滚</p><svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-<a class="doc-card spot-card" href="https://github.com/wangyuahn/nori/blob/main/docs/core-api.md" target="_blank" rel="noopener"><span class="doc-file">docs/core-api.md</span><h3>核心 API</h3><p>Agent、ContextStore、Tool、Hook 与 11 种事件</p><svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-<a class="doc-card spot-card" href="https://github.com/wangyuahn/nori/blob/main/docs/tools.md" target="_blank" rel="noopener"><span class="doc-file">docs/tools.md</span><h3>内置工具</h3><p>九个内置工具的完整参数、默认值与边界</p><svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-<a class="doc-card spot-card" href="https://github.com/wangyuahn/nori/blob/main/docs/errors.md" target="_blank" rel="noopener"><span class="doc-file">docs/errors.md</span><h3>错误处理</h3><p>错误分类、重试策略、{error, kind} 与恢复语义</p><svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-<a class="doc-card spot-card" href="https://github.com/wangyuahn/nori/blob/main/docs/runtime.md" target="_blank" rel="noopener"><span class="doc-file">docs/runtime.md</span><h3>运行时与配置</h3><p>bridge HTTP/SSE 路由、profile、providers 与模型档位</p><svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-<a class="doc-card spot-card" href="https://github.com/wangyuahn/nori/blob/main/docs/plugin-api.md" target="_blank" rel="noopener"><span class="doc-file">docs/plugin-api.md</span><h3>插件 API</h3><p>plugin.toml、行 JSON 协议、插槽、渲染器、Rust SDK</p><svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-<a class="doc-card spot-card" href="https://github.com/wangyuahn/nori/blob/main/docs/packages.md" target="_blank" rel="noopener"><span class="doc-file">docs/packages.md</span><h3>包管理器</h3><p>nori-pkg 源、SPEC、lock.json、依赖与热加载</p><svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a></div>
-
-    <h3 class="group-subtitle">深入专题：源码目录与接口</h3>
-    <div class="topic-row">
-      <span class="topic-label">插件源码目录</span>
-      <div class="tag-cloud"><a class="tag-doc" href="https://github.com/wangyuahn/nori/tree/main/plugins/manager" target="_blank" rel="noopener">Manager 0.2.2</a><a class="tag-doc" href="https://github.com/wangyuahn/nori/tree/main/plugins/providers" target="_blank" rel="noopener">providers 0.2.0</a><a class="tag-doc" href="https://github.com/wangyuahn/nori/tree/main/plugins/search" target="_blank" rel="noopener">Search 0.1.0</a><a class="tag-doc" href="https://github.com/wangyuahn/nori/tree/main/plugins/mcp" target="_blank" rel="noopener">MCP 0.1.0</a><a class="tag-doc" href="https://github.com/wangyuahn/nori/tree/main/plugins/changes" target="_blank" rel="noopener">changes 0.1.0</a><a class="tag-doc" href="https://github.com/wangyuahn/nori/tree/main/plugins/markdown" target="_blank" rel="noopener">Markdown 0.2.1</a><a class="tag-doc" href="https://github.com/wangyuahn/nori/tree/main/plugins/prompts" target="_blank" rel="noopener">prompts 示例</a></div>
-    </div>
-    <div class="topic-row">
-      <span class="topic-label">常用 HTTP 入口</span>
-      <p class="topic-inline">本地服务默认 <code>http://127.0.0.1:8787</code> · 会话 <code>/api/sessions</code> · 上下文 <code>/api/sessions/{id}/context</code> · 插件 <code>/api/plugins</code> · 插件自定义接口 <code>POST /api/plugins/{id}/call</code> · 健康检查 <code>/api/health</code> · 事件流 SSE</p>
-    </div>
-
-    <div class="rel-section" id="releases">
-      <div class="section-head split-head reveal-up">
-        <h2 class="h-display-sm">版本说明：正式版稳住，<br>预发布尝鲜。</h2>
-        <div class="rel-status">
-          <div class="rs-item"><span>Latest 正式版</span><strong>v0.3.0</strong><a href="https://github.com/wangyuahn/nori/releases/tag/v0.3.0" target="_blank" rel="noopener">GitHub Release <svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a></div>
-          <div class="rs-item"><span>最新预发布</span><strong>v0.3.1-pre.2</strong><a href="https://github.com/wangyuahn/nori/releases/tag/v0.3.1-pre.2" target="_blank" rel="noopener">GitHub Release <svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a></div>
-        </div>
-      </div>
-      <div class="doc-grid2"><a class="doc-card rel-card doc-hl" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0.md" target="_blank" rel="noopener"><div class="rel-top"><span class="doc-file">docs/releases/v0.3.0.md</span><span class="rel-badge">Latest 正式版</span></div><h3>v0.3.0</h3><p>Electron 桌面版与内嵌后端、三档自主契约、默认插件随包分发与升级刷新、取消与跨平台生命周期加固。</p></a>
-<a class="doc-card rel-card doc-pre" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.1-pre.2.md" target="_blank" rel="noopener"><div class="rel-top"><span class="doc-file">docs/releases/v0.3.1-pre.2.md</span><span class="rel-badge">最新预发布</span></div><h3>v0.3.1-pre.2</h3><p>上下文编辑器软换行光标与 Backspace 卡死修复、providers 预设与原生思考档位（max 不改名）、多模态 read 与并行工具配对安全、reasoning 回传与详细错误。</p></a>
-<a class="doc-card rel-card doc-pre" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.1-pre.1.md" target="_blank" rel="noopener"><div class="rel-top"><span class="doc-file">docs/releases/v0.3.1-pre.1.md</span><span class="rel-badge">历史预发布</span></div><h3>v0.3.1-pre.1</h3><p>引入思考档位 max 与 models.dev 同步、多模态并行 read、reasoning_passthrough、可折叠详细错误报告。</p></a>
-<a class="doc-card rel-card " href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.md" target="_blank" rel="noopener"><div class="rel-top"><span class="doc-file">docs/releases/v0.3.md</span><span class="rel-badge">里程碑说明</span></div><h3>v0.3 系列起点</h3><p>v0.3 系列的整体设计方向与插件体系演进说明。</p></a></div>
-      <details class="rel-archive">
-        <summary>展开更早的版本档案（v0.3.0-pre.1 ～ pre.7，以及 v0.3 / v0.2 / v0.1）</summary>
-        <div class="archive-group"><h4>v0.3.0 预发布</h4><div class="tag-cloud"><a class="tag-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.1.md" target="_blank" rel="noopener">v0.3.0-pre.1</a>
-<a class="tag-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.2.md" target="_blank" rel="noopener">v0.3.0-pre.2</a>
-<a class="tag-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.3.md" target="_blank" rel="noopener">v0.3.0-pre.3</a>
-<a class="tag-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.4.md" target="_blank" rel="noopener">v0.3.0-pre.4</a>
-<a class="tag-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.5.md" target="_blank" rel="noopener">v0.3.0-pre.5</a>
-<a class="tag-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.6.md" target="_blank" rel="noopener">v0.3.0-pre.6</a>
-<a class="tag-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.0-pre.7.md" target="_blank" rel="noopener">v0.3.0-pre.7</a></div></div>
-        <div class="archive-group"><h4>v0.3 / v0.2 / v0.1</h4><div class="tag-cloud"><a class="tag-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.3.md" target="_blank" rel="noopener">v0.3</a>
-<a class="tag-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.2.1.md" target="_blank" rel="noopener">v0.2.1</a>
-<a class="tag-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.2.md" target="_blank" rel="noopener">v0.2</a>
-<a class="tag-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/releases/v0.1.md" target="_blank" rel="noopener">v0.1</a></div></div>
-      </details>
-      <p class="footnote">发布机制：推送 <code>v*</code> 标签（或在 Actions 手动触发 <code>release</code> 工作流）会在各平台原生 runner 上构建，由 release 任务汇总成同一个 GitHub Release 并核对恰好 11 个安装包；标签含 <code>-</code> 自动标为 prerelease。发布说明取自 <code>docs/releases/&lt;标签&gt;.md</code>。GitHub 的 <code>releases/latest</code> 始终指向 Latest 正式版（当前为 v0.3.0，302 跳转），不会跳到预发布。</p>
-    </div>
+    <h2 class="sub-title">官方文档</h2>
+    <div class="mini-docs"><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/README.md" target="_blank" rel="noopener"><h3>README 总览</h3><p>项目结构、快速运行与桌面打包说明</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/context.md" target="_blank" rel="noopener"><h3>上下文机制</h3><p>transcript.json、配对规则与回滚</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/core-api.md" target="_blank" rel="noopener"><h3>核心 API</h3><p>循环、工具、钩子与事件</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/tools.md" target="_blank" rel="noopener"><h3>内置工具</h3><p>九个工具的参数与默认值</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/errors.md" target="_blank" rel="noopener"><h3>错误处理</h3><p>重试、错误格式与恢复</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/runtime.md" target="_blank" rel="noopener"><h3>运行时与模型</h3><p>HTTP 接口、模型与插件配置</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/plugin-api.md" target="_blank" rel="noopener"><h3>插件开发</h3><p>清单、进程协议与界面扩展</p><span aria-hidden="true">↗</span></a><a class="mini-doc" href="https://github.com/wangyuahn/nori/blob/main/docs/packages.md" target="_blank" rel="noopener"><h3>包管理器</h3><p>源、依赖解析与热加载</p><span aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 
-<div class="container">
-    <div class="solid-banner">
-      <div class="sb-copy">
-        <p class="sb-kicker">GET STARTED IN MINUTES</p>
-        <h2>桌面安装包内置全部六个默认插件，<br>下载即用。</h2>
-      </div>
-      <div class="sb-actions">
-        <a class="btn sb-btn-black" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">下载 v0.3.0 正式版</a>
-        <a class="btn sb-btn-outline" href="#quickstart">看源码四步构建</a>
-      </div>
-    </div>
-  </div>
 </main>
-
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="brand" href="index.html">
-          <img src="nori.png" width="28" height="25" alt="">
-          <span class="brand-word">Nori</span>
-        </a>
-        <p>海苔（Nori）：薄薄的、可拆开的一层。<br>插件优先的编码 Agent 运行时，用 Rust 写成。</p>
-      </div>
-      <div class="footer-col">
-        <h2>阅读</h2>
-        <a href="plugins.html">插件与包管理</a>
-        <a href="context.html">上下文与运行时</a>
-        <a href="manager.html">Manager 监督者</a>
-        <a href="docs.html">上手与文档</a>
-      </div>
-      <div class="footer-col">
-        <h2>仓库与发布</h2>
-        <a href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener">GitHub 仓库 <svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-        <a href="https://github.com/wangyuahn/nori/releases" target="_blank" rel="noopener">全部 Releases <svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-        <a href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener">最新正式版 v0.3.0 <svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-        <a href="https://github.com/wangyuahn/nori/releases/tag/v0.3.1-pre.2" target="_blank" rel="noopener">预发布 v0.3.1-pre.2 <svg class="ico-ext" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-      </div>
-      <div class="footer-col footer-cta-col">
-        <h2>动手试试</h2>
-        <p>桌面安装包覆盖 Linux、macOS、Windows。</p>
-        <a class="btn btn-primary btn-sm" href="https://github.com/wangyuahn/nori/releases/latest" target="_blank" rel="noopener"><span>下载 Nori</span></a>
-      </div>
+    <a class="brand" href="index.html"><img src="nori.png" width="20" height="18" alt=""><span>Nori</span></a>
+    <div class="footer-links">
+      <a href="https://github.com/wangyuahn/nori" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/wangyuahn/nori/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="docs.html">文档</a>
     </div>
-    <div class="footer-bottom">
-      <p>版本口径：Latest 正式版 <strong>v0.3.0</strong> · 最新预发布 <strong>v0.3.1-pre.2</strong></p>
-      <p>截图取自 Nori 真实前端（nori-ui，演示数据）；全部资源本地加载，file:// 可直接打开。</p>
-    </div>
+    <p class="footer-meta">Latest 正式版 v0.3.0 · 预发布 v0.3.1-pre.2</p>
   </div>
 </footer>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+  <button type="button" class="lightbox-close" aria-label="关闭">×</button>
+  <img alt="">
+  <p></p>
+</div>
 <script defer src="assets/app.js"></script>
 </body>
 </html>
