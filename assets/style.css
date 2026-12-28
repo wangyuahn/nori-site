@@ -337,25 +337,10 @@ to{opacity:1}
 .lightbox-close{position:absolute; top:18px; right:22px;
  width:40px; height:40px; border-radius:50%;
  border:1px solid rgba(255,255,255,0.2); background:#141414; color:#ffffff; font-size:22px; line-height:1}
-.hl{position:relative;
- isolation:isolate;
- display:inline-block;
- background:transparent;
- color:#07140e;
- font-weight:inherit;
- padding:0.04em 0.14em;
- border-radius:0;
- -webkit-box-decoration-break:clone;
- box-decoration-break:clone;
- white-space:nowrap}
-.hl::before{content:"";
- position:absolute;
- inset:0;
- z-index:-1;
- background:var(--brand);
- border-radius:0;
- transform:scaleX(1);
- transform-origin:left center}
+.hl{position:relative; isolation:isolate; display:inline-block; padding:0.04em 0.14em; border-radius:0; color:#ffffff; -webkit-box-decoration-break:clone; box-decoration-break:clone; --hl-delay:0s; --hl-dur:0.5s; --hl-ease:cubic-bezier(.3,.7,.2,1);}
+.hl.hl-hero{--hl-delay:0.42s;}
+.hl-base{display:inline-block; color:#ffffff;}
+.hl-fill{position:absolute; inset:0; padding:0.04em 0.14em; background:var(--brand); color:#07140e; border-radius:0; clip-path:inset(0 0% 0 0); transition:clip-path var(--hl-dur) var(--hl-ease) var(--hl-delay);}
 .hero-title .hl{font-weight:800; letter-spacing:-0.04em}
 .btn-green{transition:background-color 0.15s ease,filter 0.15s ease}
 .btn-green:hover{background:var(--brand); filter:brightness(1.06)}
@@ -372,12 +357,7 @@ to{opacity:1}
 .js.anim .hero-cta{transition-delay:0.2s}
 .js.anim .fig-bar{transition-delay:0.28s}
 .js.anim.is-loaded .hero-meta,.js.anim.is-loaded .hero-sub,.js.anim.is-loaded .hero-cta,.js.anim.is-loaded .fig-bar{opacity:1; transform:translateY(0)}
-.hl{transition:color 0.01s linear 0.22s}
-.hl::before{transition:transform 0.45s cubic-bezier(.2,.8,.2,1)}
-.js.anim .hl:not(.hl-done){color:#ffffff}
-.js.anim .hl:not(.hl-done)::before{transform:scaleX(0)}
-.hl.hl-hero{transition-delay:0.38s}
-.hl.hl-hero::before{transition-delay:0.18s}
+.js.anim .hl:not(.hl-done) .hl-fill{clip-path:inset(0 100% 0 0);}
 .js.anim .hero-spec .spec-row{opacity:0; transform:translateY(4px);
  transition:opacity 0.3s ease,transform 0.3s ease}
 .js.anim .hero-spec .spec-head{opacity:0; transition:opacity 0.3s ease}
@@ -446,7 +426,7 @@ to{opacity:1}
  transition:none !important}
 .line-in,.hero-meta,.hero-sub,.hero-cta,.fig-bar,.spec-head,.spec-row{transform:none !important; opacity:1 !important}
 .rule{transform:scaleX(1) !important}
-.hl{color:#07140e !important}
-.hl::before{transform:scaleX(1) !important}
+.hl-fill{clip-path:none !important; transition:none !important}
+
 #gallery-img.is-entering{animation:none !important; opacity:1 !important}
 }

@@ -14,11 +14,11 @@
     setTimeout(function () { rootEl.classList.add('is-loaded'); }, 40);
     setTimeout(function () {
       if (heroHl) heroHl.classList.add('hl-done');
-    }, 420);
+    }, 60);
     setTimeout(function () {
       rootEl.classList.add('is-loaded');
       if (heroHl) heroHl.classList.add('hl-done');
-    }, 1150);
+    }, 1200);
   }
 
   // 1. 移动端导航菜单

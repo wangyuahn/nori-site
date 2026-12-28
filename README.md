@@ -19,8 +19,8 @@ python3 -m http.server 8012 --bind 127.0.0.1
 
 ## 直角绿色重点字块 `.hl`
 
-- `border-radius: 0`、`padding: 0.04em 0.14em`、背景 `#00d68f`、文字 `#07140e`，方正锐利。
-- 用 `<span class="hl">` 通过 `::before` 承载绿底，配合「先白字、绿块从左向右刷过、同帧切为绿底黑字」的扫出动效。
+- `border-radius: 0`、`padding: 0.04em 0.14em`，方正锐利。
+- **v15.1 同步扫出实现**：外层 `.hl` 内放两层完全重合的文字——底层 `.hl-base` 白字（`#ffffff`），上层 `.hl-fill` 自带绿底 `#00d68f` 与黑字 `#07140e`（`position:absolute; inset:0` 同 padding），用同一条 `clip-path: inset(0 X% 0 0)` 把上层「绿底+黑字」作为一个整体从左向右揭开。下层露出部分天然保持白字，两层共用一个裁切边界，杜绝字色跳变、黑字越界或双层重影。
 - **数量克制**：首页共 3 处（H1「强监督」、02 差异「就是一个文件」、03 差异「能拆能换」）；每个子页各 1 处（插件「整个换掉」、上下文「就是一个文件」、Manager「它来盯」、文档「跑起来」）。
 - **所有按钮 `border-radius` 与 v14 完全一致**（绿按钮 12px、顶栏白胶囊 999px、复制按钮 6px、菜单按钮 9px）。
 
@@ -30,7 +30,7 @@ python3 -m http.server 8012 --bind 127.0.0.1
 | --- | --- | --- |
 | 首屏 H1 行遮罩升起 | `translateY(112%) → 0`，0.75s `cubic-bezier(.16,1,.3,1)`，两行错开 70ms | 页面加载一次 |
 | 副标 / 按钮 / 图注落定 | 位移 5px + 透明度，0.45s，错开 120~280ms | 页面加载一次 |
-| 首屏 `.hl` 绿底扫出显字 | `::before` `scaleX(0)→1` 0.45s `cubic-bezier(.2,.8,.2,1)`，延迟 0.42s 起，文字色在扫过后切换 | 页面加载一次 |
+| 首屏 `.hl` 绿底扫出显字 | `.hl-fill` 整体 `clip-path: inset(0 100% 0 0) → inset(0 0% 0 0)`（绿底与黑字同步推进），0.5s `cubic-bezier(.3,.7,.2,1)`，延迟 0.42s 起 | 页面加载一次 |
 | 下方 `.hl` 绿底扫出显字 | 同上，延迟 0 | IntersectionObserver `threshold:0.4` 各播一次 |
 | 右侧规格行逐行落位 | 透明度 + `translateY(4px)`，0.3s，每行错开 45ms（0.10s 起） | 页面加载一次，<0.7s 全部静止 |
 | 分节细发线生长 | `scaleX(0)→1`，0.8s `cubic-bezier(.2,.8,.2,1)`，origin left | IntersectionObserver 各一次 |
