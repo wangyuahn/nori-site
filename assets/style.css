@@ -424,6 +424,10 @@ to{opacity:1}
 
 .js.anim .hl.is-resetting .hl-fill{transition:none !important}
 .js.anim .rule.is-resetting{transition:none !important}
+
+.js.anim.waapi-hero .line-in{transform:none;transition:none}
+.js.anim.waapi-hero .hl-hero:not(.hl-done) .hl-fill{clip-path:inset(0 0% 0 0)}
+.js.anim.waapi-hero .hl-hero .hl-fill{transition:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 *,*::before,*::after{animation:none !important;
  transition:none !important}
